@@ -423,7 +423,7 @@ export function iniciarBanner() {
   for (const que of ['pointerdown', 'pointerup', 'keydown', 'click']) document.addEventListener(que, pedir, { capture: true, passive: true });
   document.addEventListener('click', (ev) => {
     if (!muda || !encendido() || t <= DURA / 1000 || !visible || quieto.matches) return;
-    if ((ev.target as Element).closest('a, button, input, [tabindex]') || !getSelection()?.isCollapsed) return;
+    if ((ev.target as Element).closest('a, button, input, summary, [tabindex]') || !getSelection()?.isCollapsed) return;
     animar();
   });
   rotular();

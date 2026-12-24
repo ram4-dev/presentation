@@ -76,8 +76,18 @@ html:not(.js) .collie .claro, [data-tema='claro'] .collie.fija .claro, [data-tem
 .collie.fija { cursor: default; }
 .collie.fija canvas { display: none; }
 
-/* Listas */
+/* Secciones: se abre una por vez. */
 main > section + section { margin-top: 72px; }
+.secciones { overflow-anchor: none; }
+.cabeza { display: block; padding: 10px 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cabeza::-webkit-details-marker { display: none; }
+.cabeza h2 { margin: 0; transition: color 150ms ease; }
+details > .lista { padding: 2px 0 28px; }
+
+.encabezado { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; }
+.encabezado .enlace { padding: 8px 0; }
+
+/* Listas */
 .fila { display: grid; gap: 0 24px; padding: 8px 0; align-items: baseline; }
 .proyectos .fila { grid-template-columns: 172px minmax(0, 1fr); }
 .notas .fila { grid-template-columns: minmax(0, 1fr) auto; }
@@ -154,7 +164,7 @@ a.fila:focus-visible .trazar::after { clip-path: inset(0); }
 @media (hover: hover) and (pointer: fine) {
   .tocar:hover::before { background: #4a3cfa; }
   .enlace:hover { text-decoration-color: currentcolor; }
-  .redes a:hover, .sigue:hover, a.fila:hover .nombre { color: var(--act); }
+  .redes a:hover, .sigue:hover, a.fila:hover .nombre, .cabeza:hover h2 { color: var(--act); }
   a.fila:hover .trazar::after { clip-path: inset(0); }
 }
 
@@ -191,5 +201,5 @@ a.fila:focus-visible .trazar::after { clip-path: inset(0); }
   @keyframes patas { to { background-position: -200px 0; } }
 }
 @media (prefers-reduced-motion: reduce) {
-  .trazar::after, .botones button, .tocar, .tocar::before, .sigue, .enlace, .nombre, .redes a { transition: none; }
+  .trazar::after, .botones button, .tocar, .tocar::before, .sigue, .enlace, .nombre, .cabeza h2, .redes a { transition: none; }
 }

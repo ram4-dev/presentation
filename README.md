@@ -16,7 +16,7 @@ npm test         # routes, private files and byte ranges (needs a build)
 |---|---|
 | `DESIGN.md` | How the page looks, moves and sounds, and why. Read it before changing any of that |
 | `src/data/sitio.ts` | Copy, projects, papers, notes, social links and email |
-| `src/data/libros.json` | Books of `/library`. `node herramientas/libros.mjs` downloads the Goodreads export through the Aside browser and updates them; with a path, it reads an [export downloaded by hand](https://www.goodreads.com/review/import). Only what the page shows goes in: no reviews or private notes |
+| `src/data/libros.json` | Books of the library, on the home page and in `/library`. `node herramientas/libros.mjs` downloads the Goodreads export through the Aside browser and updates them; with a path, it reads an [export downloaded by hand](https://www.goodreads.com/review/import). Only what the page shows goes in: no reviews or private notes |
 | `src/data/musica.ts`, `public/musica/` | Tracks of the player. `herramientas/musica.py` (numpy, scipy) composes them |
 | `src/data/github.json` | Snapshot of the contribution calendar, used until the live data arrives |
 | `src/styles/global.css` | Colors and type at the top, then the whole page |
