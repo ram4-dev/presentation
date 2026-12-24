@@ -1,0 +1,26 @@
+---
+/* El reproductor flotante. La barra es la onda del tema, dibujada con la misma trama que el banner. */
+import Pausa from '@phosphor-icons/core/fill/pause-fill.svg';
+import Play from '@phosphor-icons/core/fill/play-fill.svg';
+import Sigue from '@phosphor-icons/core/fill/skip-forward-fill.svg';
+import { minutos, temas } from '../data/musica';
+
+const primero = temas[0]!;
+---
+<aside class="reproductor" aria-label="Music player">
+  <button class="tocar" type="button" aria-label={`Play ${primero.titulo}`}>
+    <Play class="play" width="16" height="16" aria-hidden="true" />
+    <Pausa class="pausa" width="16" height="16" aria-hidden="true" />
+  </button>
+  <div class="onda">
+    <canvas aria-hidden="true"></canvas>
+    <input type="range" min="0" max={Math.round(primero.dura)} step="1" value="0" aria-label={`Seek in ${primero.titulo}`} aria-valuetext={`0:00 of ${minutos(primero.dura)}`} />
+  </div>
+  <p class="tema-actual"><span class="titulo">{primero.titulo}</span><span class="mono tiempo" aria-hidden="true">0:00 / {minutos(primero.dura)}</span></p>
+  <button class="sigue" type="button" aria-label="Next track"><Sigue width="16" height="16" aria-hidden="true" /></button>
+</aside>
+
+<script>
+  import { iniciarMusica } from '../scripts/musica';
+  iniciarMusica();
+</script>

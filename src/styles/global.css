@@ -1,0 +1,191 @@
+:root {
+  --bg: #fdfdff; --ink: #0b0a14; --dim: #5e5d6e; --act: #2413f0;
+  --c0: #e6e4ff; --c1: #cfcbff; --c2: #a9a4ff; --c3: #5a4dfb; --c4: #2413f0;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --texto: 'Rubik Variable', Rubik, system-ui, sans-serif;
+  --mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+  color-scheme: light;
+}
+:root[data-tema='oscuro'] {
+  --bg: #08070f; --ink: #f3f2ff; --dim: #a3a1b8; --act: #a9a4ff;
+  --c0: #1d1a3b; --c1: #2a2566; --c2: #3f33c9; --c3: #7468ff; --c4: #c9c5ff;
+  color-scheme: dark;
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--ink); font: 400 17px/1.6 var(--texto); -webkit-font-smoothing: antialiased; }
+h1, h2, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+p { text-wrap: pretty; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--act); outline-offset: 4px; border-radius: 2px; }
+::selection { background: #a9a4ff; color: #08070f; }
+
+.col { width: min(620px, 100% - 48px); margin-inline: auto; }
+.suave { color: var(--dim); }
+.mono { font: 400 13px/1.45 var(--mono); color: var(--dim); }
+.enlace { color: var(--act); text-decoration: underline 1px transparent; text-underline-offset: 4px; transition: text-decoration-color 150ms ease; }
+
+/* Fondo */
+.fondo { position: fixed; top: 0; left: 0; z-index: -1; image-rendering: pixelated; pointer-events: none; }
+
+/* Banner */
+.banner { --celda: min(1.65px, (100vw - 48px) / 349.157); position: relative; overflow: hidden; padding: 84px 0 104px; background: #2413f0; }
+.banner.viva { background: none; }
+.banner canvas { position: absolute; image-rendering: pixelated; }
+.logo { position: relative; display: block; width: calc(var(--celda) * 349.157); height: calc(var(--celda) * 96.99); -webkit-tap-highlight-color: transparent; }
+.logo .ram { position: absolute; left: calc(var(--celda) * 4.744); top: calc(var(--celda) * 2.005); width: calc(var(--celda) * 244); height: calc(var(--celda) * 84); image-rendering: pixelated; }
+.banner.viva:not(.fija) .ram { visibility: hidden; }
+.js .banner:not(.viva, .fija) .ram { visibility: hidden; }
+.banner .encima { inset: 0; width: 100%; height: 100%; image-rendering: auto; pointer-events: none; }
+.trazo { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+/* Si el script no llega a correr, el trazo aparece igual. */
+.js .trazo:not([data-listo]) { opacity: 0; animation: asomar 0s 4s forwards; }
+/* Mientras corre la animación, los trazos se dibujan en el lienzo. */
+.js .trazo[data-espera] { animation: none; }
+@keyframes asomar { to { opacity: 1; } }
+.botones { position: absolute; top: 16px; right: 16px; display: flex; }
+.botones button { display: grid; place-items: center; width: 44px; height: 44px; color: #fff; transition: transform 140ms var(--ease-out); }
+.botones button:active { transform: scale(0.94); }
+.banner :focus-visible { outline-color: #fff; }
+html:not(.js) .botones, html:not(.js) .reproductor, .luna, .sol, .banner.mudo .con, .banner:not(.mudo) .sin { display: none; }
+[data-tema='claro'] .luna, [data-tema='oscuro'] .sol { display: block; }
+
+/* Presentación */
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: start; padding-top: 24px; }
+h1 { font-size: 32px; font-weight: 600; font-style: italic; line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; margin-bottom: 8px; }
+h2 { font-size: 21px; font-weight: 600; font-style: italic; line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 12px; }
+.intro .suave { text-wrap: balance; }
+.bio { margin-top: 20px; }
+.redes { display: flex; flex-wrap: wrap; gap: 0 14px; margin-top: 16px; color: var(--dim); font-size: 15px; }
+.redes a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; transition: color 150ms ease; }
+
+.collie { position: relative; width: 179px; aspect-ratio: 179 / 246; border-radius: 2px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.collie.agarrado { cursor: grabbing; }
+@media (min-width: 760px) { .collie { left: 32px; } }
+.collie img { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; display: none; }
+html:not(.js) .collie .claro, [data-tema='claro'] .collie.fija .claro, [data-tema='oscuro'] .collie.fija .oscuro { display: block; }
+/* De perfil es más ancho que el sprite: el lienzo se asoma por los costados sin mover el texto. */
+.collie canvas { position: absolute; left: 50%; top: 50%; width: 167.598%; aspect-ratio: 1; transform: translate(-50%, -50%); image-rendering: pixelated; pointer-events: none; }
+.collie.fija { cursor: default; }
+.collie.fija canvas { display: none; }
+
+/* Listas */
+main > section + section { margin-top: 72px; }
+.fila { display: grid; gap: 0 24px; padding: 8px 0; align-items: baseline; }
+.proyectos .fila { grid-template-columns: 172px minmax(0, 1fr); }
+.notas .fila { grid-template-columns: minmax(0, 1fr) auto; }
+.nombre { transition: color 150ms ease; }
+.trazar { position: relative; }
+/* El subrayado es un trazo de la marca: se dibuja a mano, de izquierda a derecha. */
+.trazar::after {
+  content: ''; position: absolute; left: -2px; right: -4px; bottom: -5px; height: 7px; background: var(--act);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 7' preserveAspectRatio='none'%3E%3Cpath d='M1 5.4C24 2.6 62 1.4 99 2.6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 7' preserveAspectRatio='none'%3E%3Cpath d='M1 5.4C24 2.6 62 1.4 99 2.6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  clip-path: inset(0 100% 0 0); transition: clip-path 260ms var(--ease-out);
+}
+a.fila:focus-visible .trazar::after { clip-path: inset(0); }
+
+/* Música: flota abajo a la derecha. */
+.reproductor {
+  position: fixed; z-index: 5; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom));
+  display: grid; grid-template-columns: 44px 96px 96px 40px; align-items: center; gap: 0 8px; height: 50px; padding-left: 4px;
+  background: var(--bg); border: 1px solid var(--c1); border-radius: 2px;
+}
+/* El botón es el cursor del logo: un bloque con la inclinación de la itálica. */
+.tocar { position: relative; isolation: isolate; display: grid; place-items: center; width: 44px; height: 48px; color: #fff; transition: transform 140ms var(--ease-out); }
+.tocar::before { content: ''; position: absolute; inset: 6px 7px; z-index: -1; background: #2413f0; transform: skewX(-8.2deg); transition: background-color 150ms ease; }
+.tocar:active, .sigue:active { transform: scale(0.94); }
+.reproductor:not(.suena) .pausa, .suena .play { display: none; }
+.sigue { display: grid; place-items: center; width: 40px; height: 48px; color: var(--dim); transition: color 150ms ease, transform 140ms var(--ease-out); }
+.onda { position: relative; height: 32px; }
+.onda canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.onda input { position: absolute; inset: -8px 0; width: 100%; height: 48px; margin: 0; opacity: 0; cursor: pointer; appearance: none; -webkit-appearance: none; touch-action: pan-y; }
+.onda input::-webkit-slider-thumb { -webkit-appearance: none; width: 1px; height: 48px; }
+.onda input::-moz-range-thumb { width: 1px; height: 48px; border: 0; }
+.onda:has(:focus-visible) { outline: 2px solid var(--act); outline-offset: 2px; border-radius: 2px; }
+.reproductor button:focus-visible { outline-offset: -3px; }
+.tema-actual { display: grid; font-size: 13px; line-height: 1.3; white-space: nowrap; }
+.tiempo { font-size: 11px; font-variant-numeric: tabular-nums; }
+
+/* Paseo */
+.calendario { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 8px; font: 400 11px/1 var(--mono); color: var(--dim); }
+.meses { grid-column: 2; position: relative; height: 18px; }
+.meses span { position: absolute; top: 0; }
+/* Siete filas; el texto va en lunes, miércoles y viernes. */
+.semana { display: grid; grid-template-rows: repeat(7, minmax(0, 1fr)); align-items: center; }
+.semana span { height: 0; line-height: 0; }
+.semana span:nth-child(1) { grid-row: 2; }
+.semana span:nth-child(2) { grid-row: 4; }
+.semana span:nth-child(3) { grid-row: 6; }
+.anio { display: block; width: 100%; height: auto; overflow: visible; }
+.dia { fill: none; stroke: var(--ink); stroke-width: 2; vector-effect: non-scaling-stroke; opacity: 0; pointer-events: none; }
+.dia.activo { opacity: 1; }
+.leyenda { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; margin-top: 16px; color: var(--dim); }
+.leyenda svg { display: inline-block; margin: 0 4px; vertical-align: -1px; }
+/* El mini camina por delante de los meses, con las patas en el gráfico. */
+.pista { position: relative; z-index: 1; height: 44px; margin-bottom: -18px; overflow: hidden; pointer-events: none; }
+.mini { pointer-events: auto; }
+.paseante { display: flex; align-items: flex-end; height: 100%; transform: translateX(62%); }
+.mini { width: 50px; height: 42px; background: url(/mini-camina.png) 0 0 / 200px 42px no-repeat; image-rendering: pixelated; }
+.pista :focus-visible { outline-offset: -2px; }
+.espera .dias { clip-path: inset(0 100% 0 0); }
+.espera .paseante { transform: translateX(-50px); }
+.duerme .paseante, .duerme.espera .paseante { transform: translateX(62%); }
+.duerme .mini { width: 52px; height: 44px; background: url(/mini-duerme.png) 0 0 / 100% 100% no-repeat; }
+.contento .mini { background: url(/mini-contento.png) 50% 100% / 38px 44px no-repeat; animation: none; height: 44px; }
+
+/* Cierre */
+.pie { padding: 88px 0 104px; }
+.cierre { font-size: 32px; font-weight: 600; font-style: italic; line-height: 1.15; letter-spacing: -0.015em; text-wrap: balance; }
+.mail { display: inline-block; font-size: min(17px, 4.9vw); margin-top: 10px; padding: 6px 0; overflow-wrap: anywhere; }
+.lugar { margin-top: 40px; }
+
+.perdido { display: grid; align-content: center; justify-items: start; gap: 12px; min-height: 100dvh; }
+.perdido img { image-rendering: pixelated; margin-bottom: 8px; }
+.perdido h1 { margin: 0; }
+
+@media (hover: hover) and (pointer: fine) {
+  .tocar:hover::before { background: #4a3cfa; }
+  .enlace:hover { text-decoration-color: currentcolor; }
+  .redes a:hover, .sigue:hover, a.fila:hover .nombre { color: var(--act); }
+  a.fila:hover .trazar::after { clip-path: inset(0); }
+}
+
+@media (max-width: 640px) {
+  .banner { padding: 76px 0 80px; }
+  .intro { grid-template-columns: minmax(0, 1fr) 90px; grid-template-rows: auto 1fr; gap: 0 16px; padding-top: 16px; }
+  .intro > div:first-child { display: contents; }
+  .intro h1 { grid-column: 1; font-size: 28px; }
+  .intro .suave { grid-column: 1; align-self: start; }
+  .collie { grid-area: 1 / 2 / 3 / 3; width: 90px; }
+  .bio, .redes { grid-column: 1 / -1; }
+  main > section + section { margin-top: 56px; }
+  .proyectos .fila { grid-template-columns: minmax(0, 1fr); padding: 10px 0; }
+  .notas .fila { padding: 11px 0; }
+  .reproductor { grid-template-columns: 44px 72px 40px; gap: 0 6px; }
+  .tema-actual { display: none; }
+  .cierre { font-size: 28px; }
+  .pie { padding: 72px 0 96px; }
+}
+
+@media (max-width: 440px) {
+  .calendario { font-size: 10px; gap: 0 6px; }
+  .redes { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0 clamp(8px, (100vw - 303px) / 2, 28px); }
+}
+
+@media (max-width: 360px) {
+  .meses span:nth-child(even) { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mini { animation: patas 720ms steps(4) infinite; }
+  .corre .mini { animation-duration: 340ms; }
+  .duerme .mini, .contento .mini { animation: none; }
+  @keyframes patas { to { background-position: -200px 0; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trazar::after, .botones button, .tocar, .tocar::before, .sigue, .enlace, .nombre, .redes a { transition: none; }
+}

@@ -4,7 +4,7 @@ Estoy abierto a conversaciones interesantes. Si estás construyendo algo ambicio
 
 ## Email
 
-ramirocarnicersouble8@gmail.com
+contacto@ram4.dev
 
 ## Redes
 

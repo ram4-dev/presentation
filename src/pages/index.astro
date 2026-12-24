@@ -1,0 +1,75 @@
+---
+import Cv from '@phosphor-icons/core/regular/file-text.svg';
+import Github from '@phosphor-icons/core/regular/github-logo.svg';
+import Instagram from '@phosphor-icons/core/regular/instagram-logo.svg';
+import Linkedin from '@phosphor-icons/core/regular/linkedin-logo.svg';
+import X from '@phosphor-icons/core/regular/x-logo.svg';
+import Banner from '../components/Banner.astro';
+import Collie from '../components/Collie.astro';
+import Fondo from '../components/Fondo.astro';
+import Musica from '../components/Musica.astro';
+import Paseo from '../components/Paseo.astro';
+import { notas, proyectos, redes, sitio } from '../data/sitio';
+import Base from '../layouts/Base.astro';
+
+const iconos = { x: X, github: Github, linkedin: Linkedin, instagram: Instagram, cv: Cv };
+---
+<Base>
+  <Fondo />
+  <Banner />
+  <main class="col">
+    <section class="intro">
+      <div>
+        <h1>{sitio.nombre}</h1>
+        <p class="suave">{sitio.rol}</p>
+        <p class="bio">{sitio.bio}</p>
+        <nav class="redes" aria-label="Social">
+          {redes.map(({ nombre, icono, url }) => {
+            const Icono = iconos[icono];
+            return <a href={url}><Icono width="18" height="18" aria-hidden="true" />{nombre}</a>;
+          })}
+        </nav>
+      </div>
+      <Collie />
+    </section>
+
+    <section aria-labelledby="proyectos">
+      <h2 id="proyectos">Projects</h2>
+      <ul class="lista proyectos">
+        {proyectos.map(({ nombre, que, url }) => (
+          <li>
+            <a class="fila" href={url}><span class="nombre"><span class="trazar">{nombre}</span></span><span class="suave">{que}</span></a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="notas">
+      <h2 id="notas">Notes &amp; talks</h2>
+      <ul class="lista notas">
+        {notas.map(({ titulo, tipo, url }) => (
+          <li><a class="fila" href={url}><span class="nombre"><span class="trazar">{titulo}</span></span><span class="mono">{tipo}</span></a></li>
+        ))}
+      </ul>
+    </section>
+
+    <Paseo />
+  </main>
+
+  <footer class="col pie">
+    <p class="cierre">Building something? Let’s talk.</p>
+    <a class="enlace mail" href={`mailto:${sitio.mail}`}>{sitio.mail}</a>
+    <p class="mono lugar">Buenos Aires<span data-hora></span></p>
+  </footer>
+  <Musica />
+</Base>
+
+<script>
+  import { horaBA } from '../scripts/paseo';
+  const reloj = document.querySelector('[data-hora]');
+  const poner = () => {
+    if (reloj) reloj.textContent = `, ${horaBA()}`;
+    setTimeout(poner, 60000 - (Date.now() % 60000));
+  };
+  poner();
+</script>

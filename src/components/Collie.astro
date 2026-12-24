@@ -1,0 +1,13 @@
+---
+/* La mascota, en 3D. Sin JavaScript, sin WebGL o mientras carga, queda el sprite oficial de cada tema. */
+---
+<div class="collie" role="img" tabindex="0" aria-label="The RAM4 collie, in 3D. Drag it or use the arrow keys to spin it, click it or press Enter to make it jump.">
+  <img class="claro" src="/collie-claro.png" alt="" width="179" height="246" draggable="false" />
+  <img class="oscuro" src="/collie-oscuro.png" alt="" width="179" height="246" draggable="false" />
+  <canvas aria-hidden="true"></canvas>
+</div>
+
+<script>
+  import { iniciarCollie } from '../scripts/collie';
+  iniciarCollie();
+</script>
