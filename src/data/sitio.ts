@@ -1,6 +1,8 @@
 export const sitio = {
   nombre: 'Ramiro Carnicer Souble',
-  titulo: 'Ramiro Carnicer Souble (RAM4)',
+  titulo: 'Ramiro Carnicer Souble (RAM4), Backend Software Engineer',
+  /* Para buscadores y para la tarjeta que se ve al compartir el link. */
+  descripcion: 'Ramiro Carnicer Souble (RAM4), backend software engineer in Buenos Aires. I work on search at Mercado Libre and build AI agents and open source tools.',
   rol: 'Software engineer on the search engine at Mercado Libre',
   bio: 'I build products in my free time. Ideas are worth nothing, executing them is everything.',
   mail: 'contacto@ram4.dev',
@@ -13,6 +15,22 @@ export const redes = [
   { nombre: 'Instagram', icono: 'instagram', url: 'https://www.instagram.com/ram4.dev/' },
   { nombre: 'CV', icono: 'cv', url: 'https://ram4.dev/cv' },
 ] as const;
+
+/* Sin `hasta`, es el trabajo actual. */
+export const trabajos: { empresa: string; cargo: string; desde: string; hasta?: string; que: string }[] = [
+  {
+    empresa: 'Mercado Libre', cargo: 'Backend Software Engineer', desde: '2025-12',
+    que: 'I work on Search as a Service, the platform behind search, which handles millions of requests a day. I’m responsible for three verticals: B2C, B2B and Affiliates. I led the migration of a full initiative from a monolith to microservices in one quarter, and I build agentic search and automations with AI agents.',
+  },
+  {
+    empresa: 'AYI Group, for Grupo Arcor', cargo: 'Full Stack Engineer', desde: '2025-03', hasta: '2025-12',
+    que: 'Reactive microservices for a mass messaging platform that launched campaigns of up to 300,000 emails. Java, Spring WebFlux, RabbitMQ and Kubernetes.',
+  },
+  {
+    empresa: 'Wymaq', cargo: 'Full Stack Developer', desde: '2024-09', hasta: '2025-02',
+    que: 'I owned the reporting features for one client end to end, working directly with the owner and the product team. Laravel and AngularJS.',
+  },
+];
 
 export const proyectos = [
   { nombre: 'rstack', que: 'How I work with Claude Code, packed as a plugin.', url: 'https://github.com/ram4-dev/rstack' },
@@ -32,9 +50,19 @@ export const aportes = [
   { nombre: 'Vorssaint', que: 'Open PR: answer coding agents from the Mac notch.', url: 'https://github.com/vorssaint/vorssaint-utils/pull/4660' },
 ];
 
+/* `ficha` no se ve en la página: son los datos completos, para buscadores y para llms-full.txt. */
 export const papers = [
-  { nombre: 'S-OWMI', que: 'An audit framework for open-weight LLMs in LatAm.', url: 'https://ram4.dev/paper-sowmi.pdf' },
-  { nombre: 'Memory Poisoning', que: 'In progress: how poisoned memories sway agents.', url: 'https://github.com/ram4-dev/memory_contagion_research' },
+  {
+    nombre: 'S-OWMI', que: 'An audit framework for open-weight LLMs in LatAm.', url: 'https://ram4.dev/paper-sowmi.pdf',
+    ficha: {
+      tipo: 'ScholarlyArticle', titulo: 'S-OWMI: A Perimeter Auditing Framework for Open-Weight Models in Latin American Institutions', fecha: '2026-06',
+      con: ['Mauricio Genta', 'Federico Hörl', 'Nicolás Adrian Oroz'],
+    },
+  },
+  {
+    nombre: 'Memory Poisoning', que: 'How poisoned memories shift what agents do.', url: 'https://ram4dev.substack.com/p/poisoned-memories-can-shift-agent',
+    ficha: { tipo: 'Article', titulo: 'Poisoned memories can shift agent behavior, depending on the current prompt', fecha: '2026-09-30', con: [] as string[] },
+  },
 ];
 
 export const notas = [

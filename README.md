@@ -15,7 +15,10 @@ npm test         # routes, private files and byte ranges (needs a build)
 | Path | What it is |
 |---|---|
 | `DESIGN.md` | How the page looks, moves and sounds, and why. Read it before changing any of that |
-| `src/data/sitio.ts` | Copy, projects, papers, notes, social links and email |
+| `src/data/sitio.ts` | Copy, work, projects, papers, notes, social links and email |
+| `src/data/novedades.ts` | The news. Add one line, with the link's text in `[brackets]`; they sort by date and the page shows the first six |
+| `src/data/persona.ts` | Who Ramiro is, for search engines (JSON-LD). New profiles, like an ORCID, go in `perfiles` |
+| `src/data/llms.ts` | Writes `/llms.txt` and `/llms-full.txt` from the files above |
 | `src/data/libros.json` | Books of the library, on the home page and in `/library`. `node herramientas/libros.mjs` downloads the Goodreads export through the Aside browser and updates them; with a path, it reads an [export downloaded by hand](https://www.goodreads.com/review/import). Only what the page shows goes in: no reviews or private notes |
 | `src/data/musica.ts`, `public/musica/` | Tracks of the player. `herramientas/musica.py` (numpy, scipy) composes them |
 | `src/data/github.json` | Snapshot of the contribution calendar, used until the live data arrives |
@@ -34,7 +37,7 @@ Code and comments are in Spanish, the page is in English.
 
 | Route | What it does |
 |---|---|
-| `/cv` | Downloads the CV |
+| `/cv` | The CV, as a PDF that opens in the browser |
 | `/api/github-activity` | Contribution calendar and repositories, cached for an hour. Without `GITHUB_TOKEN` there is no calendar and the page keeps its snapshot |
 | `/api/libros` | `src/data/libros.json` as it is on `main`, cached for an hour, so new books show up without a deploy |
 | `/api/chat` | Assistant that answers from `content/*.md` through any OpenAI-compatible provider. The page no longer links to it |

@@ -148,11 +148,11 @@ The theme follows the system until someone picks one. That choice is remembered.
 
 - One column, 620 px wide at most, with 24 px of margin on each side.
 - 72 px between sections, 56 on mobile. Space separates them: no lines, cards or boxes. The lists sit together as one section, with their headings 45 px apart.
-- Lists are two-column rows. Projects, contributions and papers use a 172 px name column and a one-line description. Notes use a title and a mono type at the right edge.
+- Lists are two-column rows. Projects, contributions and papers use a 172 px name column and a one-line description. Work uses the same two columns, with the dates under the company and the role above its description. News puts a mono month in a 64 px column. Notes use a title and a mono type at the right edge.
 - Below 640 px, the name and description stack and the dog moves next to the name at 90 px wide.
 - Nothing scrolls sideways from 320 px up.
 
-Order: banner, who I am and the dog, Projects, Open source contributions, Papers, Notes & talks, Library, the GitHub year, contact.
+Order: banner, who I am and the dog, Work, News, Projects, Open source contributions, Papers, Notes & talks, Library, the GitHub year, contact.
 
 ## Elevation & Depth
 
@@ -176,6 +176,12 @@ The animation is traced from the original video: a cursor types "Ram" in lavende
 - Do not recolor, stretch, tilt, duplicate or redraw it.
 - It has no box. Light and grain pass behind the letters.
 - The pointer lights the grain and pushes the letters' particles, which spring back to their place. Nothing flies off.
+
+### Work and news
+
+Both are always open, so someone who scrolls fast sees what I do without a click. Their headings match the library's.
+
+In the news only the highlighted name is a link, in the main text color inside a muted sentence. The page shows six; "Show more" is a plain `details` that opens the older ones above the button and works without JavaScript.
 
 ### Sections
 
@@ -265,7 +271,7 @@ Page copy is in English, short and in the first person. Say what a thing does, n
 | What | File |
 |---|---|
 | Colors, type, layout | `src/styles/global.css` |
-| Copy and links | `src/data/sitio.ts` |
+| Copy and links | `src/data/sitio.ts`, `src/data/novedades.ts` |
 | Logo animation and its grain | `src/scripts/banner.ts`, `src/scripts/polvo.ts` |
 | Background grain | `src/scripts/fondo.ts` |
 | Dog and its routine | `src/scripts/collie.ts` |

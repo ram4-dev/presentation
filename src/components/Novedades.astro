@@ -1,0 +1,25 @@
+---
+import { mes } from '../data/fechas';
+import { novedades } from '../data/novedades';
+
+const VISIBLES = 6;
+const tandas = [novedades.slice(0, VISIBLES), novedades.slice(VISIBLES)].filter((tanda) => tanda.length > 0);
+---
+{tandas.map((tanda, i) => {
+  const lista = (
+    <ul class="lista novedades">
+      {tanda.map(({ fecha, antes, nombre, despues, url }) => (
+        <li class="fila">
+          <time class="mono" datetime={fecha}>{mes(fecha)}</time>
+          <p class="suave">{antes}<a class="nombre" href={url}><span class="trazar">{nombre}</span></a>{despues}</p>
+        </li>
+      ))}
+    </ul>
+  );
+  return i === 0 ? lista : (
+    <details class="mas">
+      <summary class="enlace"><span class="abrir">Show more</span><span class="cerrar">Show less</span></summary>
+      {lista}
+    </details>
+  );
+})}

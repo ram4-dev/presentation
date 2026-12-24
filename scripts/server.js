@@ -19,9 +19,11 @@ const pages = {
   '/bitconf/': '/presentations/05-bitconf-read-the-code.html',
   '/library': '/library/index.html',
 };
+const redirects = { '/sitemap.xml': '/sitemap-index.xml' };
 const types = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.ico': 'image/x-icon',
+  '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8',
   '.woff2': 'font/woff2', '.pdf': 'application/pdf', '.m4a': 'audio/mp4', '.mp4': 'video/mp4',
 };
 
@@ -71,6 +73,7 @@ function createServer() {
       return;
     }
     if (!['GET', 'HEAD'].includes(req.method)) { res.writeHead(405).end(); return; }
+    if (Object.hasOwn(redirects, pathname)) { res.writeHead(301, { Location: redirects[pathname] }).end(); return; }
     if (Object.hasOwn(pages, pathname)) pathname = pages[pathname];
     // Only dist/ is public: sources, content and dotfiles never leave the server.
     const file = path.resolve(site, '.' + (pathname.endsWith('/') ? pathname + 'index.html' : pathname));

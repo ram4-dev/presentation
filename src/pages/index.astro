@@ -9,8 +9,11 @@ import Collie from '../components/Collie.astro';
 import Fondo from '../components/Fondo.astro';
 import Libreria from '../components/Libreria.astro';
 import Musica from '../components/Musica.astro';
+import Novedades from '../components/Novedades.astro';
 import Paseo from '../components/Paseo.astro';
-import { aportes, notas, papers, proyectos, redes, sitio } from '../data/sitio';
+import { periodo } from '../data/fechas';
+import { obras, perfil } from '../data/persona';
+import { aportes, notas, papers, proyectos, redes, sitio, trabajos } from '../data/sitio';
 import Base from '../layouts/Base.astro';
 
 const iconos = { x: X, github: Github, linkedin: Linkedin, instagram: Instagram, cv: Cv };
@@ -22,6 +25,11 @@ const secciones = [
 ];
 ---
 <Base>
+  <Fragment slot="cabecera">
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(perfil)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(obras)} />
+  </Fragment>
   <Fondo />
   <Banner />
   <main class="col">
@@ -38,6 +46,23 @@ const secciones = [
         </nav>
       </div>
       <Collie />
+    </section>
+
+    <section aria-labelledby="trabajo">
+      <h2 id="trabajo">Work</h2>
+      <ul class="lista trabajos">
+        {trabajos.map(({ empresa, cargo, desde, hasta, que }) => (
+          <li class="fila">
+            <div><h3>{empresa}</h3><p class="mono">{periodo(desde, hasta)}</p></div>
+            <div><p>{cargo}</p><p class="suave">{que}</p></div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="novedades">
+      <h2 id="novedades">News</h2>
+      <Novedades />
     </section>
 
     <section class="secciones">
@@ -81,7 +106,7 @@ const secciones = [
   poner();
 
   // Al abrir una sección se cierra la otra: la que tocaste queda donde estaba.
-  for (const cabeza of document.querySelectorAll('summary')) {
+  for (const cabeza of document.querySelectorAll('.cabeza')) {
     cabeza.addEventListener('click', () => {
       const antes = cabeza.getBoundingClientRect().top;
       requestAnimationFrame(() => scrollBy({ top: cabeza.getBoundingClientRect().top - antes, behavior: 'instant' }));
