@@ -1,10 +1,10 @@
 // /api/cv.js
-// Serves Ramiro's AI Engineer CV as a downloadable PDF.
+// Serves Ramiro's CV as a PDF that opens in the browser.
 
 const fs = require("node:fs");
 const path = require("node:path");
 
-const CV_FILENAME = "Ramiro_Carnicer_Souble_CV_AI_engineer.pdf";
+const CV_FILENAME = "RamiroCarnicerSouble-CV.pdf";
 const CV_PATH = path.join(process.cwd(), "cv", CV_FILENAME);
 
 module.exports = async function handler(req, res) {
@@ -35,7 +35,7 @@ module.exports = async function handler(req, res) {
   res.statusCode = 200;
   res.setHeader("Content-Type", "application/pdf");
   res.setHeader("Content-Length", String(stat.size));
-  res.setHeader("Content-Disposition", `attachment; filename="${CV_FILENAME}"`);
+  res.setHeader("Content-Disposition", `inline; filename="${CV_FILENAME}"`);
   res.setHeader("Cache-Control", "public, max-age=3600");
   res.setHeader("X-Content-Type-Options", "nosniff");
 

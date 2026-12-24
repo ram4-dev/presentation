@@ -15,7 +15,8 @@
 *, ::before, ::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
 body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--ink); font: 400 17px/1.6 var(--texto); -webkit-font-smoothing: antialiased; }
-h1, h2, p, ul { margin: 0; padding: 0; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+h3 { font: inherit; text-wrap: balance; }
 ul { list-style: none; }
 p { text-wrap: pretty; }
 a { color: inherit; text-decoration: none; }
@@ -82,16 +83,24 @@ main > section + section { margin-top: 72px; }
 .cabeza { display: block; padding: 10px 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .cabeza::-webkit-details-marker { display: none; }
 .cabeza h2 { margin: 0; transition: color 150ms ease; }
-details > .lista { padding: 2px 0 28px; }
+.secciones .lista { padding: 2px 0 28px; }
 
 .encabezado { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; }
 .encabezado .enlace { padding: 8px 0; }
 
 /* Listas */
 .fila { display: grid; gap: 0 24px; padding: 8px 0; align-items: baseline; }
-.proyectos .fila { grid-template-columns: 172px minmax(0, 1fr); }
+.proyectos .fila, .trabajos .fila { grid-template-columns: 172px minmax(0, 1fr); }
+.novedades .fila { grid-template-columns: 64px minmax(0, 1fr); }
 .notas .fila { grid-template-columns: minmax(0, 1fr) auto; }
+.trabajos .fila + .fila { margin-top: 10px; }
 .nombre { transition: color 150ms ease; }
+/* En las novedades el link es solo el nombre, en medio de la frase. */
+.novedades .nombre { color: var(--ink); }
+/* Las novedades viejas se abren arriba del botón, que cambia de texto sin JavaScript. */
+.mas[open] { display: flex; flex-direction: column; }
+.mas summary { order: 1; display: flex; align-items: center; min-height: 40px; margin-left: 88px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.mas summary::-webkit-details-marker, .mas[open] .abrir, .mas:not([open]) .cerrar { display: none; }
 .trazar { position: relative; }
 /* El subrayado es un trazo de la marca: se dibuja a mano, de izquierda a derecha. */
 .trazar::after {
@@ -100,7 +109,7 @@ details > .lista { padding: 2px 0 28px; }
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 7' preserveAspectRatio='none'%3E%3Cpath d='M1 5.4C24 2.6 62 1.4 99 2.6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
   clip-path: inset(0 100% 0 0); transition: clip-path 260ms var(--ease-out);
 }
-a.fila:focus-visible .trazar::after { clip-path: inset(0); }
+a.fila:focus-visible .trazar::after, .nombre:focus-visible .trazar::after { clip-path: inset(0); }
 
 /* Música: flota abajo a la derecha. */
 .reproductor {
@@ -164,8 +173,8 @@ a.fila:focus-visible .trazar::after { clip-path: inset(0); }
 @media (hover: hover) and (pointer: fine) {
   .tocar:hover::before { background: #4a3cfa; }
   .enlace:hover { text-decoration-color: currentcolor; }
-  .redes a:hover, .sigue:hover, a.fila:hover .nombre, .cabeza:hover h2 { color: var(--act); }
-  a.fila:hover .trazar::after { clip-path: inset(0); }
+  .redes a:hover, .sigue:hover, a.fila:hover .nombre, a.nombre:hover, .cabeza:hover h2 { color: var(--act); }
+  a.fila:hover .trazar::after, a.nombre:hover .trazar::after { clip-path: inset(0); }
 }
 
 @media (max-width: 640px) {
@@ -177,7 +186,11 @@ a.fila:focus-visible .trazar::after { clip-path: inset(0); }
   .collie { grid-area: 1 / 2 / 3 / 3; width: 90px; }
   .bio, .redes { grid-column: 1 / -1; }
   main > section + section { margin-top: 56px; }
-  .proyectos .fila { grid-template-columns: minmax(0, 1fr); padding: 10px 0; }
+  .proyectos .fila, .trabajos .fila, .novedades .fila { grid-template-columns: minmax(0, 1fr); padding: 10px 0; }
+  .mas summary { margin-left: 0; }
+  /* Acá un nombre largo se parte en dos renglones: el trazo a mano solo sirve para uno. */
+  .novedades .trazar::after { display: none; }
+  a.nombre:focus-visible { text-decoration: underline 1px; text-underline-offset: 4px; }
   .notas .fila { padding: 11px 0; }
   .reproductor { grid-template-columns: 44px 72px 40px; gap: 0 6px; }
   .tema-actual { display: none; }

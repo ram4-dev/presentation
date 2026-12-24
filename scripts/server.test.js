@@ -28,6 +28,21 @@ test('production HTTP routes serve the landing and deny private source files', a
     for (const target of ['/.env', '/.git', '/api/chat.js', '/scripts/server.js', '/content/identity.md', '/src/data/sitio.ts', '/_astro', '/_astro/%2e%2e/%2e%2e/api/chat.js', '/presentations/%2e%2e/%2e%2e/package.json', '/constructor']) {
       assert.equal((await fetch(base + target)).status, 404, target);
     }
+    for (const [target, type, text] of [
+      ['/robots.txt', 'text/plain', 'Sitemap: https://ram4.dev/sitemap-index.xml'],
+      ['/llms.txt', 'text/plain', '# Ramiro Carnicer Souble'],
+      ['/llms-full.txt', 'text/plain', '## News'],
+      ['/sitemap-index.xml', 'application/xml', 'https://ram4.dev/sitemap-0.xml'],
+      ['/sitemap-0.xml', 'application/xml', '<loc>https://ram4.dev/bitconf</loc>'],
+    ]) {
+      const response = await fetch(base + target);
+      assert.equal(response.status, 200, target);
+      assert.ok(response.headers.get('content-type').startsWith(type), target);
+      assert.ok((await response.text()).includes(text), target);
+    }
+    const moved = await fetch(base + '/sitemap.xml', { redirect: 'manual' });
+    assert.equal(moved.status, 301);
+    assert.equal(moved.headers.get('location'), '/sitemap-index.xml');
     const missing = await fetch(base + '/nope');
     assert.match(await missing.text(), /<html/, 'unknown paths get the 404 page');
     const track = '/musica/morning-walk.m4a';
@@ -54,6 +69,7 @@ test('production HTTP routes serve the landing and deny private source files', a
     }
     const cv = await fetch(base + '/cv', { method: 'HEAD' });
     assert.equal(cv.headers.get('content-type'), 'application/pdf');
+    assert.match(cv.headers.get('content-disposition'), /^inline; filename="RamiroCarnicerSouble-CV\.pdf"/);
     assert.equal((await cv.arrayBuffer()).byteLength, 0);
   } finally { server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); }
 });
