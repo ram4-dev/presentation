@@ -9,3 +9,6 @@ node_modules/
 
 dist/
 .astro/
+
+# El export de Goodreads trae notas privadas; al sitio va src/data/libros.json
+*goodreads*.csv

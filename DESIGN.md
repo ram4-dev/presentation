@@ -152,7 +152,7 @@ The theme follows the system until someone picks one. That choice is remembered.
 - Below 640 px, the name and description stack and the dog moves next to the name at 90 px wide.
 - Nothing scrolls sideways from 320 px up.
 
-Order: banner, who I am and the dog, Projects, Open source contributions, Papers, Notes & talks, the GitHub year, contact.
+Order: banner, who I am and the dog, Projects, Open source contributions, Papers, Notes & talks, Library, the GitHub year, contact.
 
 ## Elevation & Depth
 
@@ -165,7 +165,7 @@ There are no shadows, blurs or glass. Depth comes from two places:
 
 Corners are square. The 2 px radius exists only for the player and focus outlines. The play button is a block slanted 8.2 degrees: it is the cursor that types the logo.
 
-**Grain** is always made of whole square cells with `image-rendering: pixelated`. The background uses 3 px cells, the waveform 2 px, and the logo about 1.65 px. Do not smooth, blur or scale them to fractions while they move.
+**Grain** is always made of whole square cells with `image-rendering: pixelated`. The background uses 3 px cells, the waveform and the book spines 2 px, and the logo about 1.65 px. Do not smooth, blur or scale them to fractions while they move.
 
 ## Components
 
@@ -192,6 +192,16 @@ A low-poly border collie in the brand's blues, rendered on a 3D canvas and dithe
 ### GitHub year
 
 Looks like GitHub's calendar, with months, weekdays and a legend, in the blue scale. A miniature of the dog walks above the months, stops when you greet it, and sleeps from 1 to 7 in the morning, Buenos Aires time.
+
+### Library
+
+`/library` shows books as spines on a shelf, never as covers. The grain says where each one stands:
+
+- **Reading:** lavender, leaning with the logo's slant.
+- **Read:** solid blue in three tones, grouped by year.
+- **Want to read:** an outline with a few specks inside.
+
+A thicker spine means more pages. Pointing at a book, or reaching it with the arrow keys, lifts it 10 px and shows its title, author and data above the shelf. Long shelves show three rows until someone opens them.
 
 ### Player
 
@@ -254,6 +264,7 @@ Page copy is in English, short and in the first person. Say what a thing does, n
 | Background grain | `src/scripts/fondo.ts` |
 | Dog and its routine | `src/scripts/collie.ts` |
 | Calendar and miniature | `src/scripts/calendario.ts`, `src/scripts/paseo.ts` |
+| Library | `src/scripts/libros.ts`, `src/scripts/estantes.ts`, `src/scripts/biblioteca.ts` |
 | Sound rules and player | `src/scripts/sonido.ts`, `src/scripts/musica.ts` |
 
 If this document and the code disagree, the code is what visitors see. Fix whichever is wrong in the same change.

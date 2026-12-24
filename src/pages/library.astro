@@ -1,0 +1,79 @@
+---
+/* La biblioteca. Los libros salen del export de Goodreads, con `herramientas/libros.mjs`. */
+import Fondo from '../components/Fondo.astro';
+import datos from '../data/libros.json';
+import Base from '../layouts/Base.astro';
+import { estantes } from '../scripts/estantes';
+import type { Libro } from '../scripts/libros';
+
+const libros = datos as Libro[];
+---
+<Base titulo="Library | RAM4">
+  <Fondo />
+  <main class="col biblioteca">
+    <a class="enlace volver" href="/">ram4.dev</a>
+    <h1>Library</h1>
+    <p class="suave">What I’m reading, what I’ve read and what’s next.</p>
+    <div class="estantes" set:html={estantes(libros)} />
+    <p class="suave pista-lomos">Thicker spine, more pages.</p>
+  </main>
+  <script id="libros" type="application/json" is:inline set:html={JSON.stringify(libros).replaceAll('<', '\\u003c')}></script>
+</Base>
+
+<script>
+  import { iniciarBiblioteca } from '../scripts/biblioteca';
+  iniciarBiblioteca(JSON.parse(document.querySelector('#libros')!.textContent!));
+</script>
+
+<style is:global>
+  .biblioteca { padding: 72px 0 120px; }
+  .volver { display: inline-block; padding: 8px 0; margin-bottom: 16px; }
+  .estante { margin-top: 64px; }
+  .estante h2 .mono { font-style: normal; margin-left: 4px; letter-spacing: 0; }
+
+  /* La ficha del libro elegido: no cambia de alto al pasar de uno a otro. */
+  .ficha { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 24px; align-items: baseline; }
+  .ficha .titulo { grid-column: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-bottom: 6px; margin-bottom: -6px; }
+  .ficha .autor { grid-column: 1; }
+  .ficha .datos { grid-column: 2; grid-row: 1; }
+  .ficha a:focus-visible .trazar::after { clip-path: inset(0); }
+
+  .lomos { position: relative; display: flex; flex-wrap: wrap; column-gap: 2px; margin-top: 8px; background-size: 128px 198px; image-rendering: pixelated; }
+  .lomo { display: flex; align-items: flex-end; width: var(--w); height: 174px; margin-bottom: 24px; cursor: pointer; outline-offset: -2px; -webkit-tap-highlight-color: transparent; }
+  .tapa { display: grid; place-items: center; width: 100%; height: var(--h); padding: 22px 0 20px; overflow: hidden; color: #fff; background: #2413f0 0 0 / auto no-repeat; image-rendering: pixelated; transition: transform 180ms var(--ease-out); }
+  .js .tapa { background-color: transparent; }
+  .lomo[aria-selected='true'] .tapa { transform: translateY(-10px); }
+  .rotulo { writing-mode: vertical-rl; text-orientation: sideways; max-height: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; font-size: 12px; font-weight: 500; line-height: 1.2; }
+  .quiero .tapa { color: var(--ink); background-color: transparent; }
+  .marca { writing-mode: vertical-rl; align-self: flex-start; height: 174px; margin-bottom: 24px; padding: 0 2px 4px 8px; text-align: right; font-size: 11px; line-height: 1; }
+  .junto { display: flex; }
+  .junto:first-child .marca { padding-left: 0; }
+  .largo .lomos { max-height: 594px; overflow: hidden; }
+  .todos[hidden] { display: none; }
+  .todos { padding: 8px 0; }
+
+  /* Los que estoy leyendo se recuestan con la inclinación del logo. */
+  .mesa { display: grid; grid-template-columns: fit-content(48%) minmax(0, 1fr); gap: 32px; align-items: end; }
+  .mesa .lomos { margin: 0; }
+  .leyendo .lomos { column-gap: 4px; padding-right: 26px; }
+  .mesa .lomo { cursor: default; }
+  .leyendo .tapa { width: calc(var(--w) + 26px); margin-right: -26px; flex: none; overflow: visible; place-items: center start; color: #08070f; background-color: transparent; }
+  .leyendo .rotulo { display: grid; place-content: center; width: var(--w); transform: skewX(-8.2deg); transform-origin: 50% calc(100% + 20px); }
+  .leyendo ul { display: grid; gap: 14px; padding-bottom: 24px; }
+
+  .pista-lomos { margin-top: 24px; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ficha a:hover { color: var(--act); }
+    .ficha a:hover .trazar::after { clip-path: inset(0); }
+  }
+  @media (max-width: 640px) {
+    .biblioteca { padding-top: 40px; }
+    .estante { margin-top: 48px; }
+    .mesa { gap: 20px; }
+    .ficha { grid-template-columns: minmax(0, 1fr); }
+    .ficha .datos { grid-column: 1; grid-row: auto; min-height: 1.45em; }
+    .mesa .ficha .titulo { white-space: normal; }
+  }
+  @media (prefers-reduced-motion: reduce) { .tapa { transition: none; } }
+</style>
