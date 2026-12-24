@@ -9,7 +9,7 @@ import Collie from '../components/Collie.astro';
 import Fondo from '../components/Fondo.astro';
 import Musica from '../components/Musica.astro';
 import Paseo from '../components/Paseo.astro';
-import { notas, proyectos, redes, sitio } from '../data/sitio';
+import { aportes, notas, proyectos, redes, sitio } from '../data/sitio';
 import Base from '../layouts/Base.astro';
 
 const iconos = { x: X, github: Github, linkedin: Linkedin, instagram: Instagram, cv: Cv };
@@ -37,6 +37,17 @@ const iconos = { x: X, github: Github, linkedin: Linkedin, instagram: Instagram,
       <h2 id="proyectos">Projects</h2>
       <ul class="lista proyectos">
         {proyectos.map(({ nombre, que, url }) => (
+          <li>
+            <a class="fila" href={url}><span class="nombre"><span class="trazar">{nombre}</span></span><span class="suave">{que}</span></a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="aportes">
+      <h2 id="aportes">Open source contributions</h2>
+      <ul class="lista proyectos">
+        {aportes.map(({ nombre, que, url }) => (
           <li>
             <a class="fila" href={url}><span class="nombre"><span class="trazar">{nombre}</span></span><span class="suave">{que}</span></a>
           </li>

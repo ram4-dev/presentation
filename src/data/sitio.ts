@@ -25,6 +25,11 @@ export const proyectos = [
   { nombre: 'ESP32 Voice Agent', que: 'Press a button, talk, and it answers.', url: 'https://github.com/ram4-dev/esp32-hermes-voice' },
 ];
 
+/* Aportes a proyectos de otras personas. */
+export const aportes = [
+  { nombre: 'Vorssaint', que: 'Open PR: answer coding agents from the Mac notch.', url: 'https://github.com/vorssaint/vorssaint-utils/pull/4660' },
+];
+
 export const notas = [
   { titulo: 'Plot for Island DAO', tipo: 'Pitch', url: 'https://plot.cash/pitch' },
   { titulo: 'Complexity ≠ Intelligence', tipo: 'Article', url: 'https://x.com/i/article/2049084602896064512' },
