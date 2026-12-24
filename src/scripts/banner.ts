@@ -362,14 +362,15 @@ export function iniciarBanner() {
 
   /*
    * El sonido es la pista del video original. Arranca siempre en el punto justo de la animación,
-   * aunque el permiso o el archivo lleguen tarde, y si la primera pasada fue muda se repite con
-   * el primer clic.
+   * aunque el permiso o el archivo lleguen tarde. Si el navegador no dejó sonar la primera pasada,
+   * se repite entera con el primer clic, toque o tecla, caiga donde caiga.
    */
   const parlante = banner.querySelector<HTMLButtonElement>('.sonido');
-  let pista: AudioBuffer | undefined, nodo: AudioBufferSourceNode | undefined, muda = false, espero = false, bajada: Promise<void> | undefined;
+  let pista: AudioBuffer | undefined, nodo: AudioBufferSourceNode | undefined, muda = false, espero = false, trabada = true, ultima = -1e4, bajada: Promise<void> | undefined;
   const rotular = () => {
     const trabado = espero && encendido() && bloqueado();
-    banner.classList.toggle('mudo', !encendido() || trabado);
+    banner.classList.toggle('mudo', !encendido());
+    banner.classList.toggle('trabado', trabado);
     parlante?.setAttribute('aria-label', trabado ? 'Play the logo with sound' : encendido() ? 'Mute sound' : 'Unmute sound');
   };
   const callar = () => {
@@ -398,12 +399,14 @@ export function iniciarBanner() {
     usar('logo');
     bajada ??= fetch('/tajo.m4a').then((r) => r.arrayBuffer()).then((b) => m.decodeAudioData(b))
       .then((b) => { pista = b; acompanar(); }).catch(() => { bajada = undefined; });
-    setTimeout(() => { espero = true; rotular(); }, 400);
   };
   alCambiar(() => {
     if (!encendido()) callar();
     rotular();
     acompanar();
+    if (!trabada || bloqueado()) return;
+    trabada = false; // recién ahora se puede sonar
+    if (muda && t > DURA / 1000 && visible && encendido() && !quieto.matches) animar();
   });
   parlante?.addEventListener('click', () => {
     const trabado = encendido() && bloqueado();
@@ -424,6 +427,8 @@ export function iniciarBanner() {
     animar();
   });
   rotular();
+  // Un instante para saber si el navegador deja sonar; si no, aparece el aviso.
+  setTimeout(() => { espero = true; rotular(); }, 400);
 
   let linea: Timer | undefined, t = 99, turno = 0;
   function terminar() {
@@ -437,6 +442,7 @@ export function iniciarBanner() {
     // En una pestaña de fondo no la ve nadie: espera a que la abran.
     if (document.hidden) { porVer = true; return; }
     linea?.cancel();
+    ultima = performance.now();
     polvo?.juntar();
     delete trazo!.dataset.listo;
     trazo!.dataset.espera = '';
@@ -502,7 +508,8 @@ export function iniciarBanner() {
     });
     banner.addEventListener('pointerleave', () => { puntero.meta = 0; });
   }
-  logo.addEventListener('click', () => { if (!quieto.matches) animar(); });
+  // Si el mismo clic ya la hizo arrancar al dar el permiso, no la corta.
+  logo.addEventListener('click', () => { if (!quieto.matches && performance.now() - ultima > 600) animar(); });
 
   if (quieto.matches) terminar();
   else animar();

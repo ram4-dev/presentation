@@ -6,8 +6,9 @@
 const cambios = new EventTarget();
 const usos = new Set<string>();
 let ctx: AudioContext | undefined, permitido = false, pausa = 0;
+// Siempre arranca prendido; si alguien lo apaga, dura lo que dura la visita.
 let prendido = true;
-try { prendido = localStorage.getItem('sonido') !== 'no'; } catch { /* navegación privada */ }
+try { prendido = sessionStorage.getItem('sonido') !== 'no'; } catch { /* navegación privada */ }
 
 export const encendido = () => prendido;
 /** Todavía no hubo un clic: el navegador no deja sonar. */
@@ -19,7 +20,7 @@ const avisar = () => cambios.dispatchEvent(new Event('cambio'));
 export function encender(si: boolean) {
   if (si === prendido) return;
   prendido = si;
-  try { localStorage.setItem('sonido', si ? 'si' : 'no'); } catch { /* navegación privada */ }
+  try { sessionStorage.setItem('sonido', si ? 'si' : 'no'); } catch { /* navegación privada */ }
   avisar();
 }
 
