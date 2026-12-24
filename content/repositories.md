@@ -95,6 +95,21 @@ Bot de WhatsApp para gestión de gastos grupales con IA — "El Tesorero Tóxico
 
 ---
 
+## Contribuciones open source
+
+Aportes a proyectos de otras personas.
+
+### Vorssaint: aprobaciones de agentes en la Dynamic Island — `vorssaint/vorssaint-utils#4660`
+
+Vorssaint es un toolkit open source para la barra de menú de macOS. La contribución permite responder desde la notch los pedidos de permiso y las preguntas de Claude Code y Codex: los pedidos esperan en cola sin timeout, cada uno se puede devolver a la terminal, "Always" muestra la regla exacta que va a guardar, y los formularios de varias preguntas avanzan de a una pregunta. Parte de #2542 de otro contributor, portado sobre el `main` actual y extendido.
+
+- Rol: contributor
+- Stack: Swift · SwiftUI · macOS · hooks de Claude Code y Codex
+- Estado: PR abierto
+- PR: https://github.com/vorssaint/vorssaint-utils/pull/4660
+
+---
+
 ## Tier 2 — Dev tooling y agent infra
 
 Herramientas y frameworks que construí alrededor del trabajo con agentes y coding agents. Más nicho, más técnico, menos "producto".

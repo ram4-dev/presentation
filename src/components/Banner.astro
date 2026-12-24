@@ -1,0 +1,40 @@
+---
+import Luna from '@phosphor-icons/core/regular/moon.svg';
+import Parlante from '@phosphor-icons/core/regular/speaker-high.svg';
+import Mudo from '@phosphor-icons/core/regular/speaker-slash.svg';
+import Sol from '@phosphor-icons/core/regular/sun.svg';
+---
+<link rel="preload" href="/tajo.m4a" as="fetch" crossorigin />
+<header class="banner" id="banner">
+  <canvas aria-hidden="true"></canvas>
+  <canvas class="encima" aria-hidden="true"></canvas>
+  <div class="col">
+    <button class="logo" type="button" aria-label="RAM4. Replay the logo animation">
+      <img class="ram" src="/ram.png" alt="" width="244" height="84" />
+      {/* El trazo del logo original, en sus propias coordenadas: 1 celda = 5,05 unidades. */}
+      <svg class="trazo" viewBox="95.27 656.76 1763.27 489.8" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M104 1066C170 1000 290 870 412 815L442 813C438 850 360 895 285 927C350 930 430 960 456 996" />
+        <path d="M535 1036C560 980 600 900 645 846C700 905 775 965 800 1024C730 1005 650 950 575 915" />
+        <path d="M943 1012C975 940 1030 870 1082 830L1088 930C1150 915 1210 850 1272 820C1265 890 1210 960 1163 1013" />
+        <path d="M1510 1136C1540 990 1570 830 1622 698C1520 800 1420 930 1342 1048C1500 970 1680 870 1854 793" />
+      </svg>
+    </button>
+  </div>
+  <div class="botones">
+  <button class="sonido" type="button" aria-label="Mute sound">
+    <Parlante class="con" width="22" height="22" aria-hidden="true" />
+    <Mudo class="sin" width="22" height="22" aria-hidden="true" />
+  </button>
+  <button class="tema" type="button" aria-label="Switch to dark theme">
+    <Luna class="luna" width="22" height="22" aria-hidden="true" />
+    <Sol class="sol" width="22" height="22" aria-hidden="true" />
+  </button>
+  </div>
+</header>
+
+<script>
+  import { iniciarBanner } from '../scripts/banner';
+  import { iniciarTema } from '../scripts/tema';
+  iniciarTema();
+  iniciarBanner();
+</script>
