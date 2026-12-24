@@ -213,4 +213,6 @@ export function iniciarMusica() {
     andar();
   });
   pintarTema();
+  // El permiso pudo llegar antes que este código: en ese caso ya no hay aviso que esperar.
+  if (!bloqueado()) probar();
 }
