@@ -1,0 +1,34 @@
+---
+/* Un año de GitHub, día por día. En ram4.dev se actualiza con /api/github-activity; la foto de src/data/github.json es el respaldo. */
+import github from '../data/github.json';
+import { calcular } from '../scripts/calendario';
+
+const { desde, niveles, conteos } = github;
+const total = conteos.reduce((a, b) => a + b, 0);
+const { semanas, figuras, meses, resumen } = calcular(desde, conteos, niveles);
+---
+<section class="paseo" aria-label="A year on GitHub">
+  <div class="pista">
+    <div class="paseante">
+      <button class="mini" type="button" aria-label="Say hi to the tiny collie"></button>
+    </div>
+  </div>
+  <div class="calendario">
+    <div class="meses" aria-hidden="true">{meses.map(({ x, texto }) => <span style={`left: ${x}`}>{texto}</span>)}</div>
+    <div class="semana" aria-hidden="true"><span>Mon</span><span>Wed</span><span>Fri</span></div>
+    <svg class="anio" role="img" viewBox={`0 0 ${semanas} 7`} data-desde={desde} data-conteos={conteos.join()} aria-label={resumen}>
+      <path class="base" fill="var(--c0)" d={figuras.join('')} />
+      <g class="dias">{figuras.slice(1).map((d, i) => <path fill={`var(--c${i + 1})`} d={d} />)}</g>
+      <rect class="dia" width=".86" height=".86" />
+    </svg>
+  </div>
+  <div class="leyenda">
+    <p data-cuenta><a class="enlace" href="https://github.com/ram4-dev">{total.toLocaleString('en-US')} contributions</a> in the last year</p>
+    <p class="mono" aria-hidden="true">Less <svg viewBox="0 0 5 1" width="60" height="12">{[0, 1, 2, 3, 4].map((n) => <path fill={`var(--c${n})`} d={`M${n} 0h.86v.86h-.86z`} />)}</svg> More</p>
+  </div>
+</section>
+
+<script>
+  import { iniciarPaseo } from '../scripts/paseo';
+  iniciarPaseo();
+</script>

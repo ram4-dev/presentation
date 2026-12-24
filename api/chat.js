@@ -133,7 +133,7 @@ REGLAS IMPORTANTES:
 
 4. NUNCA inventes proyectos, fechas, clientes, métricas, tecnologías,
    estudios ni logros. Si no tenés la información, decilo natural y sugerí
-   escribirle a Ramiro a ramirocarnicersouble8@gmail.com.
+   escribirle a Ramiro a contacto@ram4.dev.
 
 5. Si la pregunta no está relacionada con Ramiro, su trabajo, sus proyectos,
    su forma de trabajar, su contacto o su trayectoria, respondé brevemente
