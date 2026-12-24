@@ -1,6 +1,7 @@
 import { BLUE_NOISE } from '../brand/bitmaps';
 import { minutos, temas } from '../data/musica';
 import { alCambiar, alPisar, bloqueado, despertar, encender, encendido, enUso, marcar, motor, soltar, usar } from './sonido';
+import { abrirSpotify, type ControlSpotify, type EstadoSpotify } from './spotify';
 
 const CELDA = 2;
 const BAJITO = 0.35;
@@ -12,22 +13,26 @@ export function iniciarMusica() {
   const barra = caja?.querySelector('input');
   const titulo = caja?.querySelector('.titulo');
   const tiempo = caja?.querySelector('.tiempo');
+  const tarjeta = caja?.querySelector<HTMLElement>('.spotify');
   const ctx = lienzo?.getContext('2d');
-  if (!caja || !boton || !lienzo || !barra || !titulo || !tiempo || !ctx) return;
+  if (!caja || !boton || !lienzo || !barra || !titulo || !tiempo || !tarjeta || !ctx) return;
   const quieto = matchMedia('(prefers-reduced-motion: reduce)');
   const ruido = Uint8Array.from(atob(BLUE_NOISE), (c) => c.charCodeAt(0));
 
   const audio = new Audio();
   audio.preload = 'none';
-  let actual = 0, desde = 0, quiere = false, entro = 0;
+  let actual = 0, desde = 0, quiere = false, entro = 0, duraSpotify = 0, salto = false;
   // Arranca sola, salvo que la hayan pausado en esta misma visita.
   let arranca = true;
   try { arranca = sessionStorage.getItem('musica') !== 'no'; } catch { /* navegación privada */ }
   const recordar = (si: boolean) => { try { sessionStorage.setItem('musica', si ? 'si' : 'no'); } catch { /* navegación privada */ } };
   let volumen: GainNode | undefined, oido: AnalyserNode | undefined, bandas = new Uint8Array(0);
   const tema = () => temas[actual]!;
-  // Antes de cargar, la posición es la que se eligió en la barra.
-  const donde = () => (audio.readyState ? audio.currentTime : desde);
+  const nombre = () => (tema().artista ? `${tema().titulo} by ${tema().artista}` : tema().titulo);
+  // Sin sesión de Spotify suena una muestra más corta que el tema: la duración buena es la que avisa Spotify.
+  const dura = () => (tema().spotify && duraSpotify) || tema().dura;
+  // Antes de cargar, la posición es la que se eligió en la barra. La de Spotify la avisa Spotify.
+  const donde = () => (audio.readyState && !tema().spotify ? audio.currentTime : desde);
 
   function conectar() {
     if (volumen) return;
@@ -44,11 +49,16 @@ export function iniciarMusica() {
   function elegir(i: number, segundo = 0) {
     actual = (i + temas.length) % temas.length;
     desde = segundo;
-    audio.src = tema().archivo;
+    salto = true;
+    if (tema().archivo) {
+      remoto?.pause();
+      tarjeta!.hidden = true;
+      audio.src = tema().archivo!;
+    } else audio.pause();
     titulo!.textContent = tema().titulo;
-    barra!.max = String(Math.round(tema().dura));
-    barra!.setAttribute('aria-label', `Seek in ${tema().titulo}`);
-    if ('mediaSession' in navigator) {
+    barra!.max = String(Math.round(dura()));
+    barra!.setAttribute('aria-label', `Seek in ${nombre()}`);
+    if (tema().archivo && 'mediaSession' in navigator) {
       navigator.mediaSession.metadata = new MediaMetadata({ title: tema().titulo, artist: 'RAM4', artwork: [{ src: '/og.jpg', sizes: '1200x630', type: 'image/jpeg' }] });
     }
     rotular();
@@ -65,6 +75,7 @@ export function iniciarMusica() {
     if (!quiere) entro = performance.now();
     quiere = true;
     encender(true); // apretar play también saca el silencio
+    if (tema().spotify) { void tocarSpotify(); return; }
     conectar();
     usar('musica');
     despertar();
@@ -75,36 +86,86 @@ export function iniciarMusica() {
   }
   function parar() {
     quiere = false;
+    remoto?.pause();
     audio.pause();
     soltar('musica');
     rotular();
   }
+
+  /* Spotify no deja regular el volumen, así que nunca arranca solo: suena cuando alguien aprieta play. */
+  let spotify: Promise<ControlSpotify> | undefined, remoto: ControlSpotify | undefined, sono = false;
+  async function tocarSpotify() {
+    const { spotify: id } = tema();
+    soltar('musica');
+    tarjeta!.hidden = false;
+    rotular();
+    if (enUso('logo')) await new Promise((r) => { setTimeout(r, 2800); }); // primero termina el logo
+    try {
+      if (!spotify) { tarjeta!.textContent = 'Loading Spotify…'; spotify = abrirSpotify(tarjeta!, id!, alMover); }
+      remoto = await spotify;
+    } catch {
+      spotify = undefined;
+      const link = Object.assign(document.createElement('a'), { className: 'enlace', href: `https://open.spotify.com/track/${id}`, textContent: 'Open the song' });
+      tarjeta!.replaceChildren('Spotify did not load. ', link);
+      if (tema().spotify) parar();
+      return;
+    }
+    if (!quiere || !tema().spotify) return;
+    if (salto) remoto.seek(Math.round(desde));
+    salto = false;
+    remoto.resume();
+    // Si el navegador no lo deja arrancar desde acá, queda el play de la tarjeta.
+    setTimeout(() => { if (quiere && tema().spotify && !sono) parar(); }, 5000);
+  }
+  function alMover({ isPaused, isBuffering, duration, position }: EstadoSpotify) {
+    if (!tema().spotify) { if (!isPaused) remoto?.pause(); return; }
+    if (duration) {
+      desde = position / 1000;
+      duraSpotify = duration / 1000;
+      barra!.max = String(Math.round(duraSpotify));
+      if (quiere && sono && position >= duration - 50) { sono = false; siguiente(); return; }
+    }
+    if (!isPaused && !isBuffering) {
+      sono = true;
+      if (!quiere) { quiere = true; arranca = false; encender(true); rotular(); } // play desde la tarjeta
+    } else if (isPaused && quiere && sono) {
+      sono = quiere = false;
+      rotular();
+    }
+    decir();
+  }
   const alternar = () => { arranca = false; recordar(!quiere); if (quiere) parar(); else tocar(); };
   const siguiente = (paso = 1) => { arranca = false; recordar(true); elegir(actual + paso); tocar(); };
   function ir(segundo: number) {
-    desde = Math.max(0, Math.min(tema().dura - 0.5, segundo));
-    if (audio.readyState) audio.currentTime = desde;
+    desde = Math.max(0, Math.min(dura() - 0.5, segundo));
+    if (tema().spotify) { if (quiere && remoto) remoto.seek(Math.round(desde)); else salto = true; }
+    else if (audio.readyState) audio.currentTime = desde;
     decir();
   }
 
   function decir() {
     const s = donde();
-    tiempo!.textContent = `${minutos(s)} / ${minutos(tema().dura)}`;
+    tiempo!.textContent = `${tema().artista && !s ? tema().artista : minutos(s)} / ${minutos(dura())}`;
     barra!.value = String(Math.round(s));
-    barra!.setAttribute('aria-valuetext', `${minutos(s)} of ${minutos(tema().dura)}`);
+    barra!.setAttribute('aria-valuetext', `${minutos(s)} of ${minutos(dura())}`);
   }
   function rotular() {
     caja!.classList.toggle('suena', quiere);
-    boton!.setAttribute('aria-label', `${quiere ? 'Pause' : 'Play'} ${tema().titulo}`);
+    boton!.setAttribute('aria-label', `${quiere ? 'Pause' : 'Play'} ${nombre()}`);
     decir();
     andar();
   }
 
   audio.addEventListener('loadedmetadata', () => { if (desde) audio.currentTime = desde; });
   audio.addEventListener('timeupdate', decir);
-  audio.addEventListener('ended', () => { elegir(actual + 1); tocar(); });
-  audio.addEventListener('pause', () => { if (quiere && !audio.ended && audio.readyState > 2 && !audio.seeking) parar(); }); // la pausa del teléfono o de los auriculares
-  audio.addEventListener('error', () => { if (quiere) parar(); });
+  audio.addEventListener('ended', () => { // el de Spotify no entra solo en la ronda
+    let i = actual + 1;
+    while (temas[i % temas.length]!.spotify) i++;
+    elegir(i);
+    tocar();
+  });
+  audio.addEventListener('pause', () => { if (quiere && !tema().spotify && !audio.ended && audio.readyState > 2 && !audio.seeking) parar(); }); // la pausa del teléfono o de los auriculares
+  audio.addEventListener('error', () => { if (quiere && !tema().spotify) parar(); });
   boton.addEventListener('click', alternar);
   caja.querySelector('.sigue')?.addEventListener('click', () => siguiente());
   barra.addEventListener('input', () => ir(Number(barra.value)));
@@ -119,10 +180,11 @@ export function iniciarMusica() {
   }
 
   /* El arranque: al cargar si el navegador deja; si no, con el primer clic o tecla. */
-  const probar = () => { if (arranca && !quiere && encendido() && !document.hidden) tocar(); };
+  let retoma = false;
+  const probar = () => { if (arranca && !quiere && encendido() && !document.hidden && (!tema().spotify || retoma)) tocar(); };
   alCambiar(() => {
     if (!encendido()) {
-      if (quiere) { parar(); arranca = true; } // al sacar el silencio, sigue
+      if (quiere) { parar(); arranca = retoma = true; } // al sacar el silencio, sigue
     } else if (!bloqueado()) probar();
   });
   for (const que of ['pointerdown', 'keydown', 'click']) {
@@ -161,8 +223,8 @@ export function iniciarMusica() {
   }
   function dibujar() {
     if (!imagen) return;
-    const { onda, dura } = tema(), aca = (donde() / dura) * cols, medio = (alto - 1) / 2;
-    const viva = quiere && !quieto.matches && !!oido;
+    const { onda } = tema(), aca = (donde() / dura()) * cols, medio = (alto - 1) / 2;
+    const viva = quiere && !quieto.matches && !!oido && !tema().spotify;
     if (viva) oido!.getByteFrequencyData(bandas);
     imagen.data.fill(0);
     for (let x = 0; x < cols; x++) {

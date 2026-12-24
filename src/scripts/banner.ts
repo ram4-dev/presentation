@@ -368,7 +368,8 @@ export function iniciarBanner() {
   const parlante = banner.querySelector<HTMLButtonElement>('.sonido');
   let pista: AudioBuffer | undefined, nodo: AudioBufferSourceNode | undefined, muda = false, espero = false, trabada = true, ultima = -1e4, bajada: Promise<void> | undefined;
   const rotular = () => {
-    const trabado = espero && encendido() && bloqueado();
+    // Con movimiento reducido no hay animación que escuchar: tampoco aviso.
+    const trabado = espero && encendido() && bloqueado() && !quieto.matches;
     banner.classList.toggle('mudo', !encendido());
     banner.classList.toggle('trabado', trabado);
     parlante?.setAttribute('aria-label', trabado ? 'Play the logo with sound' : encendido() ? 'Mute sound' : 'Unmute sound');

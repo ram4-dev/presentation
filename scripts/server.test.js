@@ -30,6 +30,7 @@ test('production HTTP routes serve the landing and deny private source files', a
     }
     for (const [target, type, text] of [
       ['/robots.txt', 'text/plain', 'Sitemap: https://ram4.dev/sitemap-index.xml'],
+      ['/googlee4d64b2459dea47e.html', 'text/html', 'google-site-verification: googlee4d64b2459dea47e.html'],
       ['/llms.txt', 'text/plain', '# Ramiro Carnicer Souble'],
       ['/llms-full.txt', 'text/plain', '## News'],
       ['/sitemap-index.xml', 'application/xml', 'https://ram4.dev/sitemap-0.xml'],
