@@ -1,6 +1,6 @@
-"""Compone los tres temas del reproductor. Todo es síntesis: no hay samples de nadie.
+"""Compone los temas del reproductor. Todo es síntesis: no hay samples de nadie.
 
-Uso: python musica.py CARPETA   (necesita numpy y scipy; deja un .wav por tema)
+Uso: python musica.py CARPETA [TEMA…]   (necesita numpy y scipy; deja un .wav por tema)
 """
 import sys
 from multiprocessing import Pool
@@ -40,6 +40,25 @@ def rhodes(m, dura, vel=1.0):
     campanita = np.sin(2 * np.pi * f * 14 * t) * 0.05 * vel * np.exp(-t / 0.09) * (f < 700)
     x = np.sin(2 * np.pi * f * t + mod) + 0.35 * np.sin(4 * np.pi * f * t) * np.exp(-t / 0.4) + campanita
     return x * sobre(len(t), 0.004, 1.3, 0.12, 0.45) * vel
+
+
+def piano(m, dura, vel=0.6):
+    """Piano con fieltro: cada armónico se apaga a su tiempo y las dos cuerdas laten entre sí."""
+    f, t = hz(m), tiempo(dura + 0.7)
+    largo = 5.5 * 2 ** ((55 - m) / 20)
+    x = np.zeros((len(t), 2))
+    for k in range(1, 15):
+        fk = f * k * np.sqrt(1 + 0.00035 * 2 ** ((m - 60) / 14) * k * k)
+        if fk > 7000: break
+        fuerza = abs(np.sin(np.pi * k * 0.12)) / k ** 1.15 / (1 + (fk / (700 + 1900 * vel)) ** 2)
+        cae = largo / (1 + 0.32 * (k - 1))
+        e = 0.72 * np.exp(-t / (cae * 0.3)) + 0.28 * np.exp(-t / (cae * 1.5))
+        for c, d in enumerate((-0.35, 0.4)):
+            onda = np.sin(2 * np.pi * fk * 2 ** (d / 1200) * t + azar.uniform(0, 0.6))
+            x += np.outer(onda * e * fuerza, (0.75, 0.45) if c == 0 else (0.45, 0.75))
+    golpe = filtro(azar.standard_normal(len(t)), [140, 1100], 'band') * np.exp(-t / 0.016) * 0.05
+    ataque = np.clip(t / 0.006, 0, 1) * np.clip((dura + 0.7 - t) / 0.7, 0, 1) ** 1.6
+    return (x + golpe[:, None]) * ataque[:, None] * vel
 
 
 def silbido(m, dura, desde=None):
@@ -88,7 +107,8 @@ class Pista:
         i = max(0, int(cuando * SR))
         s = sonido[:max(0, len(self.x) - i)]
         a = (pan + 1) * np.pi / 4
-        self.x[i:i + len(s)] += np.outer(s, (np.cos(a), np.sin(a))) * vol * 1.414
+        lados = np.array((np.cos(a), np.sin(a)))
+        self.x[i:i + len(s)] += (s * lados if s.ndim == 2 else np.outer(s, lados)) * vol * 1.414
         return self
 
 
@@ -126,6 +146,60 @@ def cerrar(x, entra=0.01, sale=3.0, grave=1.0, brillo=0.0):
     x = x - (1 - grave) * bajos + brillo * filtro(x, 1400, 'high')
     x = np.tanh(x / np.percentile(np.abs(x), 99.7) * 0.85)
     return x * (np.clip(t / entra, 0, 1) * np.clip((n / SR - t) / sale, 0, 1) ** 1.3)[:, None] * 0.85
+
+
+def alba():
+    """First light: piano solo, en tres. Un vals lento en mi bemol que se abre a la mitad y se vuelve a cerrar."""
+    P = 60 / 74
+    Eb, BbD, Cm, Gm = ([58, 62, 67], 39), ([58, 62, 65], 38), ([58, 63, 67], 36), ([58, 62, 65], 43)
+    Ab, EbG, Fm, Sus = ([60, 63, 67], 44), ([58, 63, 67], 43), ([60, 63, 68], 41), ([60, 63, 65], 46)
+    A = [Eb, BbD, Cm, Gm, Ab, EbG, Fm, Sus]
+    B = [Ab, ([58, 62, 65], 44), Gm, ([58, 62, 63], 36), ([56, 60, 63], 41), ([59, 63, 65], 44), ([58, 63, 67], 46), ([60, 63, 68], 46)]
+    forma = [Ab, EbG, Fm, Sus] + A + A + B + A[:6] + [([60, 63, 65], 41), ([59, 63, 65], 44), Eb]
+    una = [(0, 2, 70), (2, 1, 74), (3, 2, 77), (5, 1, 74), (6, 1.5, 75), (7.5, .5, 74), (8, 1, 70), (9, 2.6, 74), (12, 1.5, 72), (13.5, .5, 70), (14, 1, 67), (15, 2.6, 70)]
+    abre, cierra = [(18, 1, 68), (19, 1, 72), (20, 1, 75), (21, 2.6, 77)], [(18, 1.5, 68), (19.5, .5, 70), (20, 1, 72), (21, 2.6, 65)]
+    medio = [(0, 2, 79), (2, 1, 75), (3, 2, 77), (5, 1, 74), (6, 1, 74), (7, .5, 77), (7.5, 1.5, 82), (9, 2.6, 79), (12, 1.5, 80), (13.5, .5, 79), (14, 1, 75), (15, 2, 77), (17, 1, 71), (18, 1, 70), (19, 1, 75), (20, 1, 79), (21, 2.8, 77)]
+    final = [(0, 2, 70), (2, 1, 74), (3, 2.6, 77), (6, 2, 75), (8, 1, 70), (9, 2.6, 74), (12, 1.5, 72), (13.5, .5, 70), (14, 1, 67), (15, 2.6, 70), (18, 1, 72), (19, 2, 68), (21, 1, 71), (22, 2, 65), (24, 5, 67)]
+    # Respira: cada ocho compases afloja un poco, y al final más.
+    pulsos, t0 = [0.0], 0.0
+    for c in range(len(forma) + 1):
+        lento = 1 + (0.05 if (c - 4) % 8 == 7 else 0) + (0.1 * max(0, c - len(forma) + 4))
+        for b in range(3): t0 += P * lento; pulsos.append(t0)
+    s = lambda c, b=0.0: float(np.interp(c * 3 + b, np.arange(len(pulsos)), pulsos))
+    fin = s(len(forma)) + 6.5
+    izquierda, derecha, colchon, campana = (Pista(fin) for _ in range(4))
+    for c, (voces, raiz) in enumerate(forma):
+        ultimo, lleno = c == len(forma) - 1, 20 <= c < 28
+        suena = 6.0 if ultimo else 3 * P * 1.08
+        izquierda.poner(piano(raiz, suena, 0.62 if lleno else 0.52), s(c) + azar.uniform(0, 0.01), 0.62, -0.28)
+        if ultimo: izquierda.poner(piano(raiz - 12, suena, 0.5), s(c), 0.5, -0.3)
+        patron = [(1, 0), (1.5, 1), (2, 2), (2.5, 1)] if lleno else [(1, 0), (2, 1)] if c < 4 else [(1, 0), (1.5, 1), (2, 2)]
+        for b, k in patron:
+            izquierda.poner(piano(voces[k], suena - b * P, azar.uniform(0.3, 0.38)), s(c, b) + azar.uniform(0, 0.018), 0.5, -0.12 + 0.1 * k)
+        if c >= 12:
+            dura = 3 * P + 2.2
+            t = tiempo(dura)
+            e = np.clip(t / 1.5, 0, 1) ** 1.5 * np.clip((dura - t) / 2.0, 0, 1) ** 1.5
+            for k, m in enumerate([raiz + 12] + voces):
+                for d, pan in ((-0.06, -0.7), (0.06, 0.7)):
+                    colchon.poner(sierra(hz(m + d), t, 700) * e, s(c), 0.05 if lleno else 0.032, pan * (0.5 + 0.12 * k))
+    for base, notas, vel in ((4, una + abre, 0.55), (12, una + cierra, 0.6), (20, medio, 0.72), (28, final, 0.5)):
+        for b, d, m in notas:
+            v = vel * azar.uniform(0.92, 1.04) * (1.06 if b % 3 == 0 else 0.94)
+            cuando = s(base, b) + azar.uniform(0.004, 0.022)
+            derecha.poner(piano(m, d * P * 1.25, v), cuando, 0.95, 0.14)
+            if base == 20 and d >= 1.5: derecha.poner(piano(m - 12, d * P * 1.2, v * 0.55), cuando + 0.012, 0.8, 0.05)
+            if base >= 20 and b % 3 == 0:
+                tt = tiempo(3.0)
+                campana.poner(np.sin(2 * np.pi * hz(m + 12) * tt) * np.exp(-tt / 0.8) * np.clip(tt / 0.02, 0, 1), cuando, 0.035, -0.4 if b % 2 else 0.4)
+    teclas = izquierda.x + derecha.x
+    todo = teclas + 0.42 * sala(teclas, 2.6, 4200) + filtro(colchon.x, 1800) + 0.6 * sala(colchon.x, 3.5, 2400) + campana.x + 0.9 * sala(campana.x, 3.5, 5000)
+    # Cinta: un vaivén mínimo de afinación y un soplido que apenas se oye.
+    n = len(todo); t = np.arange(n)
+    corrida = t + SR * (0.0007 * np.sin(2 * np.pi * 0.43 * t / SR) + 0.0001 * np.sin(2 * np.pi * 3.1 * t / SR))
+    todo = np.stack([np.interp(corrida, t, todo[:, c]) for c in (0, 1)], 1)
+    todo += filtro(azar.standard_normal((n, 2)), [400, 5000], 'band') * 0.0018
+    return cerrar(todo, 0.02, 5.0, 0.8, 0.35)
 
 
 def paseo():
@@ -258,14 +332,16 @@ def sueno():
     return cerrar(filtro(colchon.x, [170, 2600], 'band', 1) + 0.7 * sala(colchon.x, 4.0, 2600) + hondo.x + camp * 1.5 + 1.8 * sala(camp, 4.5, 5000) + aire[:, None], 1.5, 6, 0.6, 2.2)
 
 
-TEMAS = {'morning-walk': paseo, 'one-clean-cut': tajo, 'asleep-at-4-am': sueno}
+TEMAS = {'first-light': alba, 'morning-walk': paseo, 'one-clean-cut': tajo, 'asleep-at-4-am': sueno}
 
 
 def grabar(nombre):
+    global azar
+    azar = np.random.default_rng(4)  # cada tema sale siempre igual, se graben los que se graben
     x = TEMAS[nombre]()
     wavfile.write(f'{sys.argv[1]}/{nombre}.wav', SR, (np.clip(x, -1, 1) * 32767).astype(np.int16))
     return f'{nombre} {len(x) / SR:.1f}s'
 
 
 if __name__ == '__main__':
-    with Pool(3) as p: print(*p.map(grabar, TEMAS), sep='\n')
+    with Pool(3) as p: print(*p.map(grabar, sys.argv[2:] or TEMAS, chunksize=1), sep='\n')
