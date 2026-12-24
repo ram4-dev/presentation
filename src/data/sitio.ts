@@ -18,15 +18,17 @@ export const proyectos = [
   { nombre: 'rstack', que: 'How I work with Claude Code, packed as a plugin.', url: 'https://github.com/ram4-dev/rstack' },
   { nombre: 'Plot', que: 'Twitch predictions with their own pool.', url: 'https://plot.cash' },
   { nombre: 'Nana Wallet', que: 'A wallet you text the way you talk.', url: 'https://nanalanding.vercel.app' },
-  { nombre: 'ArgenHex', que: 'Voice dictation that gets rioplatense Spanish.', url: 'https://x.com/ram4_dev/status/2133312678609514736' },
   { nombre: 'Agent Notifications', que: 'One inbox where my agents ask me things.', url: 'https://x.com/ram4_dev/status/2132232731765391405' },
   { nombre: 'aiwq', que: 'Metrics for your Claude Code sessions, no install.', url: 'https://github.com/ram4-dev/aiwq' },
   { nombre: 'Hackvault', que: 'Shared secrets with no server in the middle.', url: 'https://github.com/ram4-dev/pears-vault' },
   { nombre: 'ESP32 Voice Agent', que: 'Press a button, talk, and it answers.', url: 'https://github.com/ram4-dev/esp32-hermes-voice' },
 ];
 
-/* Aportes a proyectos de otras personas. */
+/* Forks, plugins y PRs para proyectos de otras personas. */
 export const aportes = [
+  { nombre: 'ArgenHex', que: 'My fork of Hex, tuned for rioplatense Spanish.', url: 'https://x.com/ram4_dev/status/2133312678609514736' },
+  { nombre: 'Herdr', que: 'Plugins for automations, notifications and usage.', url: 'https://github.com/ram4-dev?tab=repositories&q=herdr' },
+  { nombre: 'Pi Roam', que: 'Plugins for crews of agents, plus a mobile app.', url: 'https://github.com/ram4-dev/rstack-pi-roam-plugins' },
   { nombre: 'Vorssaint', que: 'Open PR: answer coding agents from the Mac notch.', url: 'https://github.com/vorssaint/vorssaint-utils/pull/4660' },
 ];
 
