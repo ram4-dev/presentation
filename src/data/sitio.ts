@@ -32,12 +32,16 @@ export const aportes = [
   { nombre: 'Vorssaint', que: 'Open PR: answer coding agents from the Mac notch.', url: 'https://github.com/vorssaint/vorssaint-utils/pull/4660' },
 ];
 
+export const papers = [
+  { nombre: 'S-OWMI', que: 'An audit framework for open-weight LLMs in LatAm.', url: 'https://ram4.dev/paper-sowmi.pdf' },
+  { nombre: 'Memory Poisoning', que: 'In progress: how poisoned memories sway agents.', url: 'https://github.com/ram4-dev/memory_contagion_research' },
+];
+
 export const notas = [
   { titulo: 'Plot for Island DAO', tipo: 'Pitch', url: 'https://plot.cash/pitch' },
   { titulo: 'Read the code! at LABITCONF 2026', tipo: 'Talk', url: 'https://ram4.dev/bitconf' },
   { titulo: 'Complexity ≠ Intelligence', tipo: 'Article', url: 'https://x.com/i/article/2049084602896064512' },
   { titulo: 'SDD and multi-agent architecture', tipo: 'Talk', url: 'https://ram4.dev/presentations/04-charla-codex.html' },
-  { titulo: 'An English-only audit isn’t enough', tipo: 'Paper', url: 'https://ram4.dev/paper-sowmi.pdf' },
   { titulo: 'Orca mini tutorial', tipo: 'Video', url: 'https://x.com/ram4_dev/status/2082628447537373354' },
   { titulo: 'Dashboards are dying', tipo: 'LinkedIn', url: 'https://es.linkedin.com/posts/ramirocarnicersouble_los-dashboards-de-datos-van-a-morir-cuando-activity-7442544569130541056-E18R' },
   { titulo: 'Why People teams fail at data', tipo: 'LinkedIn', url: 'https://es.linkedin.com/posts/ramirocarnicersouble_la-gente-de-rrhh-no-sirve-para-nada-eso-activity-7438310576201576448-6JqC' },

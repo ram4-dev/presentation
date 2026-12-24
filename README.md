@@ -14,7 +14,8 @@ npm test         # routes, private files and byte ranges (needs a build)
 
 | Path | What it is |
 |---|---|
-| `src/data/sitio.ts` | Copy, projects, notes, social links and email |
+| `DESIGN.md` | How the page looks, moves and sounds, and why. Read it before changing any of that |
+| `src/data/sitio.ts` | Copy, projects, papers, notes, social links and email |
 | `src/data/musica.ts`, `public/musica/` | Tracks of the player. `herramientas/musica.py` (numpy, scipy) composes them |
 | `src/data/github.json` | Snapshot of the contribution calendar, used until the live data arrives |
 | `src/styles/global.css` | Colors and type at the top, then the whole page |
