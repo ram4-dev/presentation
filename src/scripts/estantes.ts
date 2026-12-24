@@ -51,11 +51,17 @@ function lomo(l: Libro, i: number, elegido: boolean) {
   return `<div class="lomo" role="option" aria-selected="${elegido}" tabindex="${elegido ? 0 : -1}" aria-label="${limpio(dice)}" data-i="${i}" data-tono="${(h >>> 8) % 3}" style="--w:${ancho(l)}px;--h:${alto}px"><span class="tapa"><span class="rotulo">${rotulo(l, alto)}</span></span></div>`;
 }
 
-/** Las filas de la portada: lo que estoy leyendo y la entrada a los estantes. */
-export function filas(libros: Libro[]) {
-  const fila = (url: string, nombre: string, tipo: string) => `<li><a class="fila" href="${url}"><span class="nombre"><span class="trazar">${nombre}</span></span><span class="mono">${tipo}</span></a></li>`;
-  const leyendo = libros.filter((l) => l.estado === 'leyendo').slice(0, 3);
-  return leyendo.map((l) => fila(enlace(l) ?? '/library', limpio(corto(l)), 'Reading')).join('') + fila('/library', `All ${libros.length} books`, 'Shelves');
+/** Para la portada: un solo estante que se recorre de costado, con una ficha para todos. */
+export function tira(libros: Libro[]) {
+  let primero: Libro | undefined;
+  const tramos = ESTANTES.map(([estado, nombre]) => {
+    const suyos = libros.map((l, i) => [l, i] as const).filter(([l]) => l.estado === estado);
+    if (!suyos.length) return '';
+    primero ??= suyos[0]![0];
+    const parados = suyos.map(([l, i]) => lomo(l, i, l === primero)).join('');
+    return `<div class="estante ${estado}" role="group" aria-labelledby="${estado}"><div class="lomos" role="presentation">${parados}</div><span class="mono tramo" id="${estado}">${nombre} ${suyos.length}</span></div>`;
+  }).join('');
+  return primero ? `<div class="tira"><p class="ficha">${ficha(primero)}</p><div class="corredera" role="listbox" aria-label="Books" aria-orientation="horizontal">${tramos}</div></div>` : '';
 }
 
 export function estantes(libros: Libro[]) {

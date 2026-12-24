@@ -7,16 +7,19 @@ import X from '@phosphor-icons/core/regular/x-logo.svg';
 import Banner from '../components/Banner.astro';
 import Collie from '../components/Collie.astro';
 import Fondo from '../components/Fondo.astro';
+import Libreria from '../components/Libreria.astro';
 import Musica from '../components/Musica.astro';
 import Paseo from '../components/Paseo.astro';
-import datos from '../data/libros.json';
 import { aportes, notas, papers, proyectos, redes, sitio } from '../data/sitio';
 import Base from '../layouts/Base.astro';
-import { filas } from '../scripts/estantes';
-import type { Libro } from '../scripts/libros';
 
-const libros = datos as Libro[];
 const iconos = { x: X, github: Github, linkedin: Linkedin, instagram: Instagram, cv: Cv };
+const secciones = [
+  { id: 'proyectos', titulo: 'Projects', tipo: 'proyectos', filas: proyectos },
+  { id: 'aportes', titulo: 'Open source contributions', tipo: 'proyectos', filas: aportes },
+  { id: 'papers', titulo: 'Papers', tipo: 'proyectos', filas: papers },
+  { id: 'notas', titulo: 'Notes & talks', tipo: 'notas', filas: notas.map(({ titulo, tipo, url }) => ({ nombre: titulo, que: tipo, url })) },
+];
 ---
 <Base>
   <Fondo />
@@ -37,54 +40,25 @@ const iconos = { x: X, github: Github, linkedin: Linkedin, instagram: Instagram,
       <Collie />
     </section>
 
-    <section aria-labelledby="proyectos">
-      <h2 id="proyectos">Projects</h2>
-      <ul class="lista proyectos">
-        {proyectos.map(({ nombre, que, url }) => (
-          <li>
-            <a class="fila" href={url}><span class="nombre"><span class="trazar">{nombre}</span></span><span class="suave">{que}</span></a>
-          </li>
-        ))}
-      </ul>
+    <section class="secciones">
+      {secciones.map(({ id, titulo, tipo, filas }) => (
+        <details name="secciones">
+          <summary class="cabeza"><h2 id={id}>{titulo}</h2></summary>
+          <ul class={`lista ${tipo}`}>
+            {filas.map(({ nombre, que, url }) => (
+              <li>
+                <a class="fila" href={url}><span class="nombre"><span class="trazar">{nombre}</span></span><span class={tipo === 'notas' ? 'mono' : 'suave'}>{que}</span></a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ))}
     </section>
 
-    <section aria-labelledby="aportes">
-      <h2 id="aportes">Open source contributions</h2>
-      <ul class="lista proyectos">
-        {aportes.map(({ nombre, que, url }) => (
-          <li>
-            <a class="fila" href={url}><span class="nombre"><span class="trazar">{nombre}</span></span><span class="suave">{que}</span></a>
-          </li>
-        ))}
-      </ul>
+    <section aria-labelledby="libreria">
+      <div class="encabezado"><h2 id="libreria">Library</h2><a class="enlace" href="/library">See all shelves</a></div>
+      <Libreria enTira />
     </section>
-
-    <section aria-labelledby="papers">
-      <h2 id="papers">Papers</h2>
-      <ul class="lista proyectos">
-        {papers.map(({ nombre, que, url }) => (
-          <li>
-            <a class="fila" href={url}><span class="nombre"><span class="trazar">{nombre}</span></span><span class="suave">{que}</span></a>
-          </li>
-        ))}
-      </ul>
-    </section>
-
-    <section aria-labelledby="notas">
-      <h2 id="notas">Notes &amp; talks</h2>
-      <ul class="lista notas">
-        {notas.map(({ titulo, tipo, url }) => (
-          <li><a class="fila" href={url}><span class="nombre"><span class="trazar">{titulo}</span></span><span class="mono">{tipo}</span></a></li>
-        ))}
-      </ul>
-    </section>
-
-    {libros.length > 0 && (
-      <section aria-labelledby="libros">
-        <h2 id="libros">Library</h2>
-        <ul class="lista notas" data-libros set:html={filas(libros)} />
-      </section>
-    )}
 
     <Paseo />
   </main>
@@ -98,8 +72,6 @@ const iconos = { x: X, github: Github, linkedin: Linkedin, instagram: Instagram,
 </Base>
 
 <script>
-  import { filas } from '../scripts/estantes';
-  import { librosNuevos } from '../scripts/libros';
   import { horaBA } from '../scripts/paseo';
   const reloj = document.querySelector('[data-hora]');
   const poner = () => {
@@ -108,6 +80,11 @@ const iconos = { x: X, github: Github, linkedin: Linkedin, instagram: Instagram,
   };
   poner();
 
-  const lista = document.querySelector<HTMLElement>('[data-libros]');
-  if (lista) librosNuevos().then((hoy) => { if (hoy) lista.innerHTML = filas(hoy); });
+  // Al abrir una sección se cierra la otra: la que tocaste queda donde estaba.
+  for (const cabeza of document.querySelectorAll('summary')) {
+    cabeza.addEventListener('click', () => {
+      const antes = cabeza.getBoundingClientRect().top;
+      requestAnimationFrame(() => scrollBy({ top: cabeza.getBoundingClientRect().top - antes, behavior: 'instant' }));
+    });
+  }
 </script>

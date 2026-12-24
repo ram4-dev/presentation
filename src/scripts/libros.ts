@@ -52,7 +52,7 @@ export function librosDe(csv: string): Libro[] {
 }
 
 /** Los libros de hoy, si la rutina mensual los cambió desde que se armó la página. */
-export async function librosNuevos(tengo: Libro[] = []): Promise<Libro[] | undefined> {
+export async function librosNuevos(tengo: Libro[]): Promise<Libro[] | undefined> {
   try {
     const r = await fetch('/api/libros', { signal: AbortSignal.timeout(8000) });
     const hoy = r.ok ? await r.json() as Libro[] : [];

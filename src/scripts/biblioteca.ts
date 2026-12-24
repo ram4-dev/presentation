@@ -1,5 +1,5 @@
 import { BLUE_NOISE } from '../brand/bitmaps';
-import { enlace, estantes, ficha } from './estantes';
+import { enlace, estantes, ficha, tira } from './estantes';
 import { librosNuevos, type Libro } from './libros';
 
 const GRANO = 2; // px por celda, como la onda del reproductor
@@ -70,8 +70,11 @@ export function iniciarBiblioteca(libros: Libro[]) {
     }
   }
 
+  /** Lo que comparte una ficha: un estante, o la tira entera. */
+  const mueble = (l: HTMLElement) => (l.closest<HTMLElement>('.tira') ?? l.closest<HTMLElement>('.estante'))!;
+
   function elegir(nuevo: HTMLElement, foco = false) {
-    const estante = nuevo.closest<HTMLElement>('.estante')!;
+    const estante = mueble(nuevo);
     const antes = estante.querySelector<HTMLElement>('[aria-selected="true"]');
     if (antes !== nuevo) {
       antes?.setAttribute('aria-selected', 'false');
@@ -86,7 +89,8 @@ export function iniciarBiblioteca(libros: Libro[]) {
   }
 
   const opcion = (e: Event) => (e.target as Element).closest<HTMLElement>('[role="option"]');
-  caja.addEventListener('pointerover', (e) => { const l = opcion(e); if (l && e.pointerType === 'mouse') elegir(l); });
+  let tecla = -1e4; // al correr el estante con las flechas, pasa por abajo de un mouse que está quieto
+  caja.addEventListener('pointerover', (e) => { const l = opcion(e); if (l && e.pointerType === 'mouse' && e.timeStamp - tecla > 400) elegir(l); });
   caja.addEventListener('click', (e) => {
     if ((e.target as Element).closest('.todos')) return abrirTodo((e.target as Element).closest<HTMLElement>('.estante')!);
     const l = opcion(e);
@@ -99,10 +103,10 @@ export function iniciarBiblioteca(libros: Libro[]) {
   caja.addEventListener('keydown', (e) => {
     const l = opcion(e);
     if (!l) return;
-    const todos = [...l.closest('.lomos')!.querySelectorAll<HTMLElement>('[role="option"]')], i = todos.indexOf(l);
+    const todos = [...mueble(l).querySelectorAll<HTMLElement>('[role="option"]')], i = todos.indexOf(l);
     const url = enlace(libros[Number(l.dataset.i)]!);
     const a = ({ ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: todos.length - 1 } as Record<string, number>)[e.key];
-    if (a !== undefined) { e.preventDefault(); if (todos[a]) elegir(todos[a], true); }
+    if (a !== undefined) { e.preventDefault(); tecla = e.timeStamp; if (todos[a]) elegir(todos[a], true); }
     else if (e.key === 'Enter' && url) location.href = url;
   });
 
@@ -124,7 +128,7 @@ export function iniciarBiblioteca(libros: Libro[]) {
   librosNuevos(libros).then((hoy) => {
     if (!hoy) return;
     libros = hoy;
-    caja.innerHTML = estantes(libros);
+    caja.innerHTML = (caja.dataset.tira === undefined ? estantes : tira)(libros);
     vestir();
     acortar();
   });

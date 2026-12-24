@@ -147,7 +147,7 @@ The theme follows the system until someone picks one. That choice is remembered.
 ## Layout
 
 - One column, 620 px wide at most, with 24 px of margin on each side.
-- 72 px between sections, 56 on mobile. Space separates them: no lines, cards or boxes.
+- 72 px between sections, 56 on mobile. Space separates them: no lines, cards or boxes. The lists sit together as one section, with their headings 45 px apart.
 - Lists are two-column rows. Projects, contributions and papers use a 172 px name column and a one-line description. Notes use a title and a mono type at the right edge.
 - Below 640 px, the name and description stack and the dog moves next to the name at 90 px wide.
 - Nothing scrolls sideways from 320 px up.
@@ -177,6 +177,12 @@ The animation is traced from the original video: a cursor types "Ram" in lavende
 - It has no box. Light and grain pass behind the letters.
 - The pointer lights the grain and pushes the letters' particles, which spring back to their place. Nothing flies off.
 
+### Sections
+
+Projects, contributions, papers and notes are accordions, all closed at first so the page stays short. Opening one closes the others, with no animation, and the heading you pressed stays where it was. On hover the heading takes the accent color. There are no signs or arrows.
+
+The library is never folded. It sits below the accordions as one shelf that scrolls sideways.
+
 ### Rows
 
 The whole row is the link. On hover, the name takes the accent color and an underline is drawn from left to right in 260 ms, slightly curved like the logo's stroke. No arrows or external-link icons.
@@ -195,7 +201,7 @@ Looks like GitHub's calendar, with months, weekdays and a legend, in the blue sc
 
 ### Library
 
-`/library` shows books as spines on a shelf, never as covers. The grain says where each one stands:
+Books are spines on a shelf, never covers. `/library` has one shelf per state; the home page has a single one with every book, scrolled sideways, and a small label under the plank that says which state is in view. The grain says where each one stands:
 
 - **Reading:** lavender, leaning with the logo's slant.
 - **Read:** solid blue in three tones, grouped by year.
@@ -264,7 +270,7 @@ Page copy is in English, short and in the first person. Say what a thing does, n
 | Background grain | `src/scripts/fondo.ts` |
 | Dog and its routine | `src/scripts/collie.ts` |
 | Calendar and miniature | `src/scripts/calendario.ts`, `src/scripts/paseo.ts` |
-| Library | `src/scripts/libros.ts`, `src/scripts/estantes.ts`, `src/scripts/biblioteca.ts` |
+| Library | `src/components/Libreria.astro`, `src/scripts/libros.ts`, `src/scripts/estantes.ts`, `src/scripts/biblioteca.ts` |
 | Sound rules and player | `src/scripts/sonido.ts`, `src/scripts/musica.ts` |
 
 If this document and the code disagree, the code is what visitors see. Fix whichever is wrong in the same change.
