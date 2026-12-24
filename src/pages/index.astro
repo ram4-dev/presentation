@@ -9,9 +9,13 @@ import Collie from '../components/Collie.astro';
 import Fondo from '../components/Fondo.astro';
 import Musica from '../components/Musica.astro';
 import Paseo from '../components/Paseo.astro';
+import datos from '../data/libros.json';
 import { aportes, notas, papers, proyectos, redes, sitio } from '../data/sitio';
 import Base from '../layouts/Base.astro';
+import { filas } from '../scripts/estantes';
+import type { Libro } from '../scripts/libros';
 
+const libros = datos as Libro[];
 const iconos = { x: X, github: Github, linkedin: Linkedin, instagram: Instagram, cv: Cv };
 ---
 <Base>
@@ -75,6 +79,13 @@ const iconos = { x: X, github: Github, linkedin: Linkedin, instagram: Instagram,
       </ul>
     </section>
 
+    {libros.length > 0 && (
+      <section aria-labelledby="libros">
+        <h2 id="libros">Library</h2>
+        <ul class="lista notas" data-libros set:html={filas(libros)} />
+      </section>
+    )}
+
     <Paseo />
   </main>
 
@@ -87,6 +98,8 @@ const iconos = { x: X, github: Github, linkedin: Linkedin, instagram: Instagram,
 </Base>
 
 <script>
+  import { filas } from '../scripts/estantes';
+  import { librosNuevos } from '../scripts/libros';
   import { horaBA } from '../scripts/paseo';
   const reloj = document.querySelector('[data-hora]');
   const poner = () => {
@@ -94,4 +107,7 @@ const iconos = { x: X, github: Github, linkedin: Linkedin, instagram: Instagram,
     setTimeout(poner, 60000 - (Date.now() % 60000));
   };
   poner();
+
+  const lista = document.querySelector<HTMLElement>('[data-libros]');
+  if (lista) librosNuevos().then((hoy) => { if (hoy) lista.innerHTML = filas(hoy); });
 </script>

@@ -2,6 +2,16 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { once } = require('node:events');
 const { createServer } = require('./server');
+const { clean } = require('../api/libros');
+
+test('the books service only lets through what the page shows', () => {
+  const book = { titulo: 'Dune', autor: 'Frank Herbert', estado: 'leido', paginas: 658, nota: 5, leido: '2026-03-14', id: '44767458' };
+  assert.deepEqual(clean([{ ...book, privado: 'x' }]), [book]);
+  const odd = clean([{ titulo: 'A', estado: 'leido', paginas: '<b>', nota: 9, leido: 'ayer', id: 'javascript:1' }])[0];
+  assert.deepEqual(JSON.parse(JSON.stringify(odd)), { titulo: 'A', autor: '', estado: 'leido' });
+  assert.deepEqual(clean([{ titulo: 'B', estado: 'otro' }, null, { estado: 'leido' }]), []);
+  assert.deepEqual(clean({ error: 1 }), []);
+});
 
 test('production HTTP routes serve the landing and deny private source files', async () => {
   const server = createServer();
@@ -9,7 +19,7 @@ test('production HTTP routes serve the landing and deny private source files', a
   await once(server, 'listening');
   const base = `http://127.0.0.1:${server.address().port}`;
   try {
-    for (const target of ['/', '/favicon.svg', '/paper-sowmi.pdf', '/presentations/04-charla-codex.html', '/bitconf', '/bitconf/', '/cv', '/cv/', '/api/cv']) {
+    for (const target of ['/', '/favicon.svg', '/paper-sowmi.pdf', '/presentations/04-charla-codex.html', '/bitconf', '/bitconf/', '/library', '/library/', '/cv', '/cv/', '/api/cv']) {
       const response = await fetch(base + target);
       assert.equal(response.status, 200, target);
       assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
@@ -33,6 +43,7 @@ test('production HTTP routes serve the landing and deny private source files', a
     assert.equal((await fetch(base + track, { headers: { Range: `bytes=${bytes.length}-` } })).status, 416);
     assert.equal((await fetch(base + '/%')).status, 400);
     assert.equal((await fetch(base + '/api/chat')).status, 405);
+    assert.equal((await fetch(base + '/api/libros', { method: 'POST' })).status, 405);
     assert.equal((await fetch(base + '/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })).status, 400);
     for (let i = 0; i < 13; i++) {
       const response = await fetch(base + '/api/chat', { method: 'POST', headers: {

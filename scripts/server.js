@@ -8,14 +8,16 @@ const site = path.join(root, 'dist');
 const routes = {
   '/api/chat': require('../api/chat.js'),
   '/api/github-activity': require('../api/github-activity.js'),
+  '/api/libros': require('../api/libros.js'),
   '/api/cv': require('../api/cv.js'),
   '/cv': require('../api/cv.js'),
   '/cv/': require('../api/cv.js'),
 };
-// Short addresses for pages in dist/. vercel.json has the same ones as rewrites.
+// Short addresses for pages in dist/. vercel.json has the talks as rewrites and finds /library on its own.
 const pages = {
   '/bitconf': '/presentations/05-bitconf-read-the-code.html',
   '/bitconf/': '/presentations/05-bitconf-read-the-code.html',
+  '/library': '/library/index.html',
 };
 const types = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
