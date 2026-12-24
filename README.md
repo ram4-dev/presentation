@@ -22,7 +22,7 @@ npm test         # routes, private files and byte ranges (needs a build)
 | `src/scripts/fondo.ts` | Background grain that follows the mouse |
 | `src/scripts/collie.ts` | The 3D collie. What it does, and in which order, is in `RUTINA` |
 | `src/scripts/sonido.ts`, `musica.ts` | Shared audio engine and floating player |
-| `public/presentations/`, `public/paper-sowmi.pdf` | Talks and paper, served at the same URLs as always |
+| `public/presentations/`, `public/paper-sowmi.pdf` | Talks and paper. `/bitconf` is the short address of the LABITCONF deck, set in `scripts/server.js` and `vercel.json` |
 | `cv/` | The PDF behind `/cv` |
 
 Code and comments are in Spanish, the page is in English.

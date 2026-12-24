@@ -9,7 +9,7 @@ test('production HTTP routes serve the landing and deny private source files', a
   await once(server, 'listening');
   const base = `http://127.0.0.1:${server.address().port}`;
   try {
-    for (const target of ['/', '/favicon.svg', '/paper-sowmi.pdf', '/presentations/04-charla-codex.html', '/cv', '/cv/', '/api/cv']) {
+    for (const target of ['/', '/favicon.svg', '/paper-sowmi.pdf', '/presentations/04-charla-codex.html', '/bitconf', '/bitconf/', '/cv', '/cv/', '/api/cv']) {
       const response = await fetch(base + target);
       assert.equal(response.status, 200, target);
       assert.equal(response.headers.get('x-content-type-options'), 'nosniff');

@@ -34,6 +34,7 @@ export const aportes = [
 
 export const notas = [
   { titulo: 'Plot for Island DAO', tipo: 'Pitch', url: 'https://plot.cash/pitch' },
+  { titulo: 'Read the code! at LABITCONF 2026', tipo: 'Talk', url: 'https://ram4.dev/bitconf' },
   { titulo: 'Complexity ≠ Intelligence', tipo: 'Article', url: 'https://x.com/i/article/2049084602896064512' },
   { titulo: 'SDD and multi-agent architecture', tipo: 'Talk', url: 'https://ram4.dev/presentations/04-charla-codex.html' },
   { titulo: 'An English-only audit isn’t enough', tipo: 'Paper', url: 'https://ram4.dev/paper-sowmi.pdf' },

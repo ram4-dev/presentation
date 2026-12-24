@@ -20,10 +20,10 @@ export function iniciarMusica() {
   const audio = new Audio();
   audio.preload = 'none';
   let actual = 0, desde = 0, quiere = false, entro = 0;
-  // Arranca sola, salvo que la última vez la hayan pausado.
+  // Arranca sola, salvo que la hayan pausado en esta misma visita.
   let arranca = true;
-  try { arranca = localStorage.getItem('musica') !== 'no'; } catch { /* navegación privada */ }
-  const recordar = (si: boolean) => { try { localStorage.setItem('musica', si ? 'si' : 'no'); } catch { /* navegación privada */ } };
+  try { arranca = sessionStorage.getItem('musica') !== 'no'; } catch { /* navegación privada */ }
+  const recordar = (si: boolean) => { try { sessionStorage.setItem('musica', si ? 'si' : 'no'); } catch { /* navegación privada */ } };
   let volumen: GainNode | undefined, oido: AnalyserNode | undefined, bandas = new Uint8Array(0);
   const tema = () => temas[actual]!;
   // Antes de cargar, la posición es la que se eligió en la barra.

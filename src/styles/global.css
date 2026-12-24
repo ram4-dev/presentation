@@ -47,6 +47,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .js .trazo[data-espera] { animation: none; }
 @keyframes asomar { to { opacity: 1; } }
 .botones { position: absolute; top: 16px; right: 16px; display: flex; }
+.aviso { align-self: center; margin-right: 6px; font: 400 13px/1.45 var(--mono); color: #fff; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 200ms var(--ease-out), visibility 200ms; }
+.trabado .aviso { opacity: 1; visibility: visible; }
+.con-dedo { display: none; }
+@media (pointer: coarse) { .con-mouse { display: none; } .con-dedo { display: inline; } }
 .botones button { display: grid; place-items: center; width: 44px; height: 44px; color: #fff; transition: transform 140ms var(--ease-out); }
 .botones button:active { transform: scale(0.94); }
 .banner :focus-visible { outline-color: #fff; }

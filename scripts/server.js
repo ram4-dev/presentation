@@ -12,6 +12,11 @@ const routes = {
   '/cv': require('../api/cv.js'),
   '/cv/': require('../api/cv.js'),
 };
+// Short addresses for pages in dist/. vercel.json has the same ones as rewrites.
+const pages = {
+  '/bitconf': '/presentations/05-bitconf-read-the-code.html',
+  '/bitconf/': '/presentations/05-bitconf-read-the-code.html',
+};
 const types = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.ico': 'image/x-icon',
@@ -64,6 +69,7 @@ function createServer() {
       return;
     }
     if (!['GET', 'HEAD'].includes(req.method)) { res.writeHead(405).end(); return; }
+    if (Object.hasOwn(pages, pathname)) pathname = pages[pathname];
     // Only dist/ is public: sources, content and dotfiles never leave the server.
     const file = path.resolve(site, '.' + (pathname.endsWith('/') ? pathname + 'index.html' : pathname));
     const allowed = file.startsWith(site + path.sep) && !pathname.split('/').some(part => part.startsWith('.'));
