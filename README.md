@@ -20,14 +20,14 @@ npm test         # routes, private files and byte ranges (needs a build)
 | `src/data/persona.ts` | Who Ramiro is, for search engines (JSON-LD). New profiles, like an ORCID, go in `perfiles` |
 | `src/data/llms.ts` | Writes `/llms.txt` and `/llms-full.txt` from the files above |
 | `src/data/libros.json` | Books of the library, on the home page and in `/library`. `node herramientas/libros.mjs` downloads the Goodreads export through the Aside browser and updates them; with a path, it reads an [export downloaded by hand](https://www.goodreads.com/review/import). Only what the page shows goes in: no reviews or private notes |
-| `src/data/musica.ts`, `public/musica/` | Tracks of the player. `herramientas/musica.py` (numpy, scipy) composes them |
+| `src/data/musica.ts`, `public/musica/` | Tracks of the player. `herramientas/musica.py` (numpy, scipy) composes ours; one with `spotify` plays in Spotify's embed instead of a file |
 | `src/data/github.json` | Snapshot of the contribution calendar, used until the live data arrives |
 | `src/styles/global.css` | Colors and type at the top, then the whole page |
 | `src/scripts/banner.ts`, `polvo.ts` | Logo animation, traced from the original video, and its loose grain |
 | `src/scripts/fondo.ts` | Background grain that follows the mouse |
 | `src/scripts/collie.ts` | The 3D collie. What it does, and in which order, is in `RUTINA` |
 | `src/scripts/libros.ts`, `estantes.ts`, `biblioteca.ts` | Goodreads export to books, books to shelves, and how the shelves behave |
-| `src/scripts/sonido.ts`, `musica.ts` | Shared audio engine and floating player |
+| `src/scripts/sonido.ts`, `musica.ts`, `spotify.ts` | Shared audio engine, floating player and Spotify's embed |
 | `public/presentations/`, `public/paper-sowmi.pdf` | Talks and paper. `/bitconf` is the short address of the LABITCONF deck, set in `scripts/server.js` and `vercel.json` |
 | `cv/` | The PDF behind `/cv` |
 

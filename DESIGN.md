@@ -237,8 +237,9 @@ Icons are Phosphor: regular in the banner, fill in the player. Every button is a
 Sound is part of the brand and is **on by default**.
 
 - Browsers block audio until the first gesture. Until then the banner says "Click anywhere for sound" or "Tap anywhere for sound". Never show the muted icon for a block the visitor did not choose.
-- The first click, tap or key replays the logo with its sound and starts the music. Links are the exception: they just open.
-- Music plays low, at 35% volume, and drops further while the logo sounds.
+- The first click, tap or key replays the logo with its sound. Links are the exception: they just open. With reduced motion there is no animation, so no notice either.
+- The first track is "Beginning 2" by C418, in Spotify's own player. Its card opens above the bar when someone presses play, exactly as Spotify draws it, and nothing loads from Spotify before that. Its volume cannot be set from the page, so it never starts on its own. Without a Spotify session it is a short preview.
+- Our own tracks play low, at 35% volume, and drop further while the logo sounds. If one of them were first in the list, it would start with the first gesture.
 - One button mutes everything. Muting lasts for that visit.
 
 ## Voice
@@ -277,6 +278,6 @@ Page copy is in English, short and in the first person. Say what a thing does, n
 | Dog and its routine | `src/scripts/collie.ts` |
 | Calendar and miniature | `src/scripts/calendario.ts`, `src/scripts/paseo.ts` |
 | Library | `src/components/Libreria.astro`, `src/scripts/libros.ts`, `src/scripts/estantes.ts`, `src/scripts/biblioteca.ts` |
-| Sound rules and player | `src/scripts/sonido.ts`, `src/scripts/musica.ts` |
+| Sound rules and player | `src/scripts/sonido.ts`, `src/scripts/musica.ts`, `src/scripts/spotify.ts` |
 
 If this document and the code disagree, the code is what visitors see. Fix whichever is wrong in the same change.
