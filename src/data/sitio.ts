@@ -3,8 +3,8 @@ export const sitio = {
   titulo: 'Ramiro Carnicer Souble (RAM4), Backend Software Engineer',
   /* Para buscadores y para la tarjeta que se ve al compartir el link. */
   descripcion: 'Ramiro Carnicer Souble (RAM4), backend software engineer in Buenos Aires. I work on search at Mercado Libre and build AI agents and open source tools.',
-  rol: 'Software engineer on the search engine at Mercado Libre',
-  bio: 'I build products in my free time. Ideas are worth nothing, executing them is everything.',
+  rol: 'End-to-end product developer',
+  bio: 'I’ve worked with AI, distributed systems and more, but what I really do is solve real problems with software.',
   mail: 'contacto@ram4.dev',
 };
 
