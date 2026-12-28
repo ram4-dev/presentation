@@ -1,5 +1,6 @@
 // Actualiza src/data/libros.json con mi biblioteca de Goodreads:
 //   node herramientas/libros.mjs                 la baja con Aside, donde ya tengo la sesión iniciada
+//   ASIDE_PROFILE=<id> node herramientas/libros.mjs    lo mismo, en ese perfil (los lista `aside host profiles`)
 //   node herramientas/libros.mjs <export.csv>    usa un export bajado a mano de goodreads.com/review/import
 // El export trae notas privadas y reseñas: nunca se guarda en el repo ni se muestra.
 import { execFileSync } from 'node:child_process';
@@ -33,8 +34,9 @@ try {
   console.log('<<<' + (ahora === antes ? 'viejo' : 'nuevo') + '|' + ahora + '|' + Buffer.from(await r.arrayBuffer()).toString('base64') + '>>>');
 } finally { await closeTab(g); }
 `;
+const PERFIL = process.env.ASIDE_PROFILE?.trim();
 const FALLAS = {
-  SIN_SESION: 'Goodreads no tiene la sesión iniciada en Aside. Iniciala ahí y volvé a correr esto.',
+  SIN_SESION: `Goodreads no tiene la sesión iniciada en ${PERFIL ? `el perfil ${PERFIL} de Aside (ASIDE_PROFILE)` : 'el perfil que Aside elige solo'}. Iniciala ahí, o elegí otro con ASIDE_PROFILE (los lista "aside host profiles"), y volvé a correr esto.`,
   SIN_EXPORT: 'Goodreads no terminó de armar el export. Probá de nuevo en unos minutos.',
   ENLACE_RARO: 'El enlace del export no es de goodreads.com. No bajé nada.',
 };
@@ -42,7 +44,7 @@ const FALLAS = {
 function bajar() {
   let salida;
   try {
-    salida = execFileSync('aside', ['repl', '--agent', 'claude-code', '--title', 'Exportar biblioteca de Goodreads', '--file', '-'],
+    salida = execFileSync('aside', ['repl', ...(PERFIL ? ['--profile', PERFIL] : []), '--agent', 'claude-code', '--title', 'Exportar biblioteca de Goodreads', '--file', '-'],
       { input: BAJAR, encoding: 'utf8', timeout: 150000, maxBuffer: 64 * 1024 * 1024 });
   } catch (e) {
     const dicho = `${e.stdout ?? ''}${e.stderr ?? ''}`, cual = Object.keys(FALLAS).find((k) => dicho.includes(k));

@@ -19,7 +19,7 @@ npm test         # routes, private files and byte ranges (needs a build)
 | `src/data/novedades.ts` | The news. Add one line, with the link's text in `[brackets]`; they sort by date and the page shows the first six |
 | `src/data/persona.ts` | Who Ramiro is, for search engines (JSON-LD). New profiles, like an ORCID, go in `perfiles` |
 | `src/data/llms.ts` | Writes `/llms.txt` and `/llms-full.txt` from the files above |
-| `src/data/libros.json` | Books of the library, on the home page and in `/library`. `node herramientas/libros.mjs` downloads the Goodreads export through the Aside browser and updates them; with a path, it reads an [export downloaded by hand](https://www.goodreads.com/review/import). Only what the page shows goes in: no reviews or private notes |
+| `src/data/libros.json` | Books of the library, on the home page and in `/library`. `node herramientas/libros.mjs` downloads the Goodreads export through the Aside browser and updates them; `ASIDE_PROFILE=<id>` picks the Aside profile signed in to Goodreads (`aside host profiles` lists them); with a path, it reads an [export downloaded by hand](https://www.goodreads.com/review/import). Only what the page shows goes in: no reviews or private notes |
 | `src/data/musica.ts`, `public/musica/` | Tracks of the player. `herramientas/musica.py` (numpy, scipy) composes them |
 | `src/data/github.json` | Snapshot of the contribution calendar, used until the live data arrives |
 | `src/styles/global.css` | Colors and type at the top, then the whole page |
