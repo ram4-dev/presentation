@@ -46,5 +46,5 @@ Environment variables are documented in `.env.example`.
 
 ## Deploy
 
-- **Docker**: the `Dockerfile` builds the site and runs `scripts/server.js` on port 3000, with `/healthz` for health checks. This is what serves ram4.dev.
-- **Vercel**: `vercel.json` builds the same site and runs `api/` as functions. Pull requests get a preview.
+- **Vercel**: serves ram4.dev. `vercel.json` builds the site and runs `api/` as functions. Every push to `main` goes to production, and pull requests get a preview. `www.ram4.dev` redirects to `ram4.dev`.
+- **Docker**: the `Dockerfile` builds the same site and runs `scripts/server.js` on port 3000, with `/healthz` for health checks. An alternative to host it yourself; it is not what serves ram4.dev.
